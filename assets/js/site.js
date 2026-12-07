@@ -80,56 +80,28 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
 
   /* 3. Automatiska reveals på rubriker, steg och kort */
   if(!RM){
-    const sel='main h2, .step, .steps > li, .svc-list li, .split__media, .faq__row, .proj-card, .card';
+    const sel='main h2:not(.tprocess h2), .step, .steps > li, .svc-list li, .split__media, .faq__row, .proj-card, .card';
     const els=[...document.querySelectorAll(sel)].filter(el=>!el.closest('.hero,.reveal,dialog')&&el.getBoundingClientRect().top>innerHeight*.9);
     els.forEach(el=>{el.classList.add('fx-up');const p=el.parentElement;const i=[...p.children].filter(c=>c.classList.contains('fx-up')).indexOf(el);el.style.setProperty('--d',Math.min(i,5)*80+'ms');});
     io(els,el=>el.classList.add('is-in'),{rootMargin:'0px 0px -10% 0px'});
   }
 
-  /* 4. "Så går det till": linjen ritas med scroll */
-  document.querySelectorAll('.steps').forEach(s=>{
-    s.classList.add('fx-line');if(RM){s.style.setProperty('--p',1);return;}
-    const upd=()=>{const r=s.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));s.style.setProperty('--p',p.toFixed(3));};
-    addEventListener('scroll',upd,{passive:true});upd();
+  /* 4. "Så går det till": termometern fylls med scroll, symboler poppar upp */
+  document.querySelectorAll('.tprocess').forEach(sec=>{
+    const stage=sec.querySelector('.tprocess__stage'), ticks=[...sec.querySelectorAll('.thermo__tube i')], steps=[...sec.querySelectorAll('.tstep')];
+    const hs=steps.map(s=>parseFloat(s.style.getPropertyValue('--h')));
+    const set=p=>{sec.style.setProperty('--p',p.toFixed(4));hs.forEach((h,i)=>{const on=p>=h-.015;steps[i].classList.toggle('is-on',on);ticks[i]&&ticks[i].classList.toggle('is-on',on);});};
+    if(RM){set(1);return;}
+    const upd=()=>{const r=sec.getBoundingClientRect(), span=r.height-stage.offsetHeight;const p=Math.min(1,Math.max(0,(-r.top+stage.offsetHeight*.15)/(span*.92)));set(.03+p*.97);};
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   });
+  document.querySelectorAll('.steps').forEach(s=>{s.classList.add('fx-line');if(RM){s.style.setProperty('--p',1);return;}
+    const upd=()=>{const r=s.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));s.style.setProperty('--p',p.toFixed(3));};
+    addEventListener('scroll',upd,{passive:true});upd();});
 
-  /* 5. Footer: verktygen faller in med inspelad fysik (matter.js) */
-  const art=document.querySelector('.footer-art');
+  /* 5. Footer: verktygen anpassas till bottenradens höjd */
   const setBar=()=>{const bar=document.querySelector('.site-footer__bottom');if(bar)root.style.setProperty('--bar-h',bar.offsetHeight+'px');};
   setBar();addEventListener('resize',setBar);
-  if(art&&!RM&&matchMedia('(min-width:768px)').matches&&'IntersectionObserver' in window){
-    const tools=[...art.querySelectorAll('.ft')];
-    const byName=Object.fromEntries(tools.map(t=>[(t.className.match(/ft--([a-z]+)/)||[])[1],t]));
-    let data=null, played=false;
-    const base=(document.querySelector('script[src*="site.js"]')||{}).src||'/assets/js/site.js';
-    fetch(new URL('footer-fall.json',base)).then(r=>r.json()).then(d=>{data=d;Object.keys(d.tracks).forEach(k=>byName[k]&&(byName[k].style.visibility='hidden'));}).catch(()=>{});
-    const play=()=>{
-      if(played||!data)return;played=true;
-      const T=data.tracks, t0=performance.now();
-      const step=now=>{
-        const fr=(now-t0)/1000*data.fps; let live=false;
-        for(const k in T){const el=byName[k];if(!el)continue;const tr=T[k], i=fr-tr.start;
-          if(i<0){live=true;continue;}
-          if(i>=tr.f.length-1){if(el.style.left){el.style.left=el.style.bottom=el.style.transform='';el.style.visibility='';}continue;}
-          live=true;const a=tr.f[Math.floor(i)], c=tr.f[Math.floor(i)+1], u=i%1;
-          el.style.visibility='';el.style.left=(a[0]+(c[0]-a[0])*u)+'%';el.style.bottom=(a[1]+(c[1]-a[1])*u)+'vw';
-          el.style.transform=`translate(-50%,50%) rotate(${a[2]+(c[2]-a[2])*u}deg)`;}
-        if(live)requestAnimationFrame(step);
-      };requestAnimationFrame(step);
-    };
-    const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){const go=()=>data?play():setTimeout(go,100);go();o.disconnect();}},{threshold:.15});
-    o.observe(art);
-  }
-
-  /* 6. Mobil bottenrad: Ring + Få offert */
-  if(!/\/admin\//.test(location.pathname)){
-    const bar=document.createElement('nav');bar.className='mbar';bar.setAttribute('aria-label','Snabbkontakt');
-    /* TODO: byt href till tel:-nummer när kunden bekräftat telefonnumret */
-    bar.innerHTML=`<a class="mbar__call" href="${window.MJC_ROOT||"/"}kontakt.html" data-todo="telefon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>Ring</a><a class="mbar__quote" href="${window.MJC_ROOT||"/"}kontakt.html#offert">Få offert<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>`;
-    document.body.appendChild(bar);b.classList.add('has-mbar');
-    const upd=()=>bar.classList.toggle('is-shown',scrollY>innerHeight*.5);addEventListener('scroll',upd,{passive:true});upd();
-  }
-
   /* 7. Stegformulär (startsida + popup) med bilduppladdning */
   const fileField=id=>`<div class="field qform__full qfiles"><label for="${id}">Bilder eller ritningar <small>(valfritt)</small></label>
     <label class="qfiles__drop" for="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Välj filer eller dra hit</span></label>
@@ -186,3 +158,5 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
     w.addEventListener('input',upd);upd();
   });
 })();
+/* Omdömen: pilknappar */
+document.querySelectorAll('.reviews').forEach(r=>{const t=r.querySelector('.reviews__track');r.querySelectorAll('.reviews__btn').forEach(b=>b.addEventListener('click',()=>{const c=t.querySelector('.review');t.scrollBy({left:(+b.dataset.dir)*(c.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));});

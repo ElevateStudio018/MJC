@@ -15,10 +15,10 @@
 <meta property="og:title" content="MJC Bygg &amp; Fog – fogning, renovering och tillbyggnad i Alingsås">
 <meta property="og:description" content="Fogning, husrenovering och tillbyggnad i Alingsås. Begär en offert för ert projekt.">
 <meta property="og:url" content="https://www.mjcbyggofog.se/">
-<link rel="stylesheet" href="./assets/css/site.css?v=1796659863">
-<link rel="stylesheet" href="./assets/css/home.css?v=1796659863">
+<link rel="stylesheet" href="./assets/css/site.css?v=1796660749">
+<link rel="stylesheet" href="./assets/css/home.css?v=1796660749">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"MJC Bygg & Fog Service","email":"miguel.carlsson@live.se","address":{"@type":"PostalAddress","streetAddress":"Solvändegatan 2D","postalCode":"441 58","addressLocality":"Alingsås","addressCountry":"SE"},"url":"https://www.mjcbyggofog.se/"}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"MJC Bygg & Fog Service","telephone":"+46722003619","email":"miguel.carlsson@live.se","address":{"@type":"PostalAddress","streetAddress":"Solvändegatan 2D","postalCode":"441 58","addressLocality":"Alingsås","addressCountry":"SE"},"url":"https://www.mjcbyggofog.se/"}
 </script>
 </head>
 <body>
@@ -31,8 +31,7 @@
     </a>
     <div class="site-header__right">
       <a class="btn btn--dark site-header__cta" href="./kontakt.html#offert">Få offert</a>
-      <!-- TODO: byt href till tel:07X-XXX XX XX när kunden bekräftat numret -->
-      <a class="site-header__call" href="./kontakt.html" data-todo="telefon" aria-label="Ring oss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></a>
+      <a class="site-header__call" href="tel:+46722003619" aria-label="Ring oss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-btn__label">Meny</span>
         <span class="menu-btn__icon" aria-hidden="true"><span></span></span>
@@ -56,7 +55,7 @@
       </ul>
       <div class="menu-panel__aside">
         <span class="eyebrow">Kontakta oss</span>
-        <a class="big" href="./kontakt.html" data-todo="telefon">[Telefonnummer]</a>
+        <a class="big" href="tel:+46722003619">072-200 36 19</a>
         <a href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a>
         <p class="muted">Solvändegatan 2D, 441 58 Alingsås</p>
         <a class="btn btn--mint" href="./kontakt.html#offert">Få offert</a>
@@ -164,32 +163,41 @@
     </div>
   </section>
 
-  <!-- 5. Så går det till -->
-  <section class="process on-white" aria-labelledby="process-title">
-    <div class="wrap">
-      <h2 class="h-1 process__title" id="process-title">Så går det till</h2>
-      <ol class="steps">
-        <li class="step">
-          <span class="step__num" aria-hidden="true">01</span>
-          <h3 class="h-3">Förfrågan</h3>
-          <p class="muted">Ni beskriver jobbet via formuläret eller per telefon. Bifoga gärna bilder och ritningar om ni har.</p>
-        </li>
-        <li class="step">
-          <span class="step__num" aria-hidden="true">02</span>
-          <h3 class="h-3">Platsbesök och offert</h3>
-          <p class="muted">Vi tittar på plats, mäter och går igenom förutsättningarna. Därefter får ni en skriftlig offert.</p>
-        </li>
-        <li class="step">
-          <span class="step__num" aria-hidden="true">03</span>
-          <h3 class="h-3">Utförande</h3>
-          <p class="muted">Arbetet görs enligt överenskommen tidplan. Ändringar stäms av med er innan de genomförs.</p>
-        </li>
-        <li class="step">
-          <span class="step__num" aria-hidden="true">04</span>
-          <h3 class="h-3">Slutbesiktning och överlämning</h3>
-          <p class="muted">Vi går igenom resultatet tillsammans, åtgärdar eventuella anmärkningar och lämnar över dokumentationen.</p>
-        </li>
-      </ol>
+  <!-- 5. Så går det till: termometer som fylls vid scroll -->
+  <section class="process tprocess on-white" aria-labelledby="process-title">
+    <div class="tprocess__stage">
+      <div class="wrap tprocess__grid">
+        <div class="tprocess__intro">
+          <span class="eyebrow">Från förfrågan till färdigt</span>
+          <h2 class="h-1" id="process-title">Så går det till</h2>
+          <p class="muted">Fyra steg, en kontaktperson hela vägen. Scrolla så fylls stegen på.</p>
+          <a class="btn btn--dark" href="./kontakt.html#offert">Få offert <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div>
+        <div class="thermo" aria-hidden="true">
+          <div class="thermo__tube"><div class="thermo__fill"></div>
+            <i style="--h:.12"></i><i style="--h:.38"></i><i style="--h:.64"></i><i style="--h:.9"></i>
+          </div>
+          <div class="thermo__bulb"></div>
+        </div>
+        <ol class="tsteps">
+          <li class="tstep" style="--h:.12">
+            <svg class="tstep__icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h28v18H16l-7 6v-6H6z"/><path d="M12 15h16M12 20.5h10"/></svg>
+            <div><span class="tstep__num">01</span><h3 class="tstep__title">Förfrågan</h3><p class="tstep__text">Ni beskriver jobbet via formuläret eller per telefon. Bifoga gärna bilder och ritningar.</p></div>
+          </li>
+          <li class="tstep" style="--h:.38">
+            <svg class="tstep__icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z"/><circle cx="20" cy="18" r="3.6"/><path d="M5 35h30"/></svg>
+            <div><span class="tstep__num">02</span><h3 class="tstep__title">Platsbesök och offert</h3><p class="tstep__text">Vi tittar på plats, mäter och går igenom förutsättningarna. Därefter får ni en skriftlig offert.</p></div>
+          </li>
+          <li class="tstep" style="--h:.64">
+            <svg class="tstep__icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6.5" width="17" height="8" rx="1.6"/><path d="M12 6.5v8"/><rect x="13.3" y="14.5" width="4.4" height="20" rx="2.2"/><path d="M27 21l6-6M29.5 26.5H35M27.5 31.5l4 3"/></svg>
+            <div><span class="tstep__num">03</span><h3 class="tstep__title">Utförande</h3><p class="tstep__text">Arbetet görs enligt överenskommen tidplan. Ändringar stäms av med er innan de genomförs.</p></div>
+          </li>
+          <li class="tstep" style="--h:.9">
+            <svg class="tstep__icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="25" r="7"/><circle cx="13" cy="25" r="2.2"/><path d="M18 20L32 6M27 11l3.5 3.5M23.5 14.5l3 3"/></svg>
+            <div><span class="tstep__num">04</span><h3 class="tstep__title">Slutbesiktning och överlämning</h3><p class="tstep__text">Vi går igenom resultatet tillsammans, åtgärdar eventuella anmärkningar och lämnar över.</p></div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -201,10 +209,58 @@
         <a class="tlink" href="./projekt.html">Se alla projekt</a>
       </div>
       <div class="projects__grid">
-        <div class="ph ph--img projects__big reveal"><img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1067" alt="Rum under renovering med stegar och verktyg" loading="lazy" decoding="async"></div>
-        <div class="ph ph--img ph--green projects__small reveal"><img src="https://images.pexels.com/photos/3214064/pexels-photo-3214064.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/3214064/pexels-photo-3214064.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/3214064/pexels-photo-3214064.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1067" alt="Kök med grå luckor och ljus bänkskiva" loading="lazy" decoding="async"></div>
-        <div class="ph ph--img ph--light projects__small reveal"><img src="https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1067" alt="Ljust kök med träbänkskiva" loading="lazy" decoding="async"></div>
+        <figure class="ph ph--img projects__big pcard reveal"><img src="https://images.pexels.com/photos/6444256/pexels-photo-6444256.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/6444256/pexels-photo-6444256.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/6444256/pexels-photo-6444256.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1068" alt="Badrum med marmorkakel, vägghängd toalett och glasad dusch" loading="lazy" decoding="async"><figcaption class="pcard__cap">Badrum &amp; fog</figcaption></figure>
+        <figure class="ph ph--img projects__small pcard reveal"><img src="https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1068" alt="Ljust kök med vitt tegelkakel och träbänkskiva" loading="lazy" decoding="async"><figcaption class="pcard__cap">Kök &amp; kakel</figcaption></figure>
+        <figure class="ph ph--img projects__small pcard reveal"><img src="https://images.pexels.com/photos/6758773/pexels-photo-6758773.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" srcset="https://images.pexels.com/photos/6758773/pexels-photo-6758773.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/6758773/pexels-photo-6758773.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w" sizes="(min-width:1024px) 66vw, 100vw" width="1600" height="1068" alt="Kök med mörka luckor och matplats under pendellampor" loading="lazy" decoding="async"><figcaption class="pcard__cap">Kök &amp; renovering</figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <!-- 6b. Omdömen (EXEMPEL – byts mot riktiga omdömen före lansering) -->
+  <section class="reviews on-dark" aria-labelledby="reviews-title">
+    <div class="wrap reviews__grid">
+      <div class="reviews__intro">
+        <span class="eyebrow">Omdömen</span>
+        <h2 class="h-1" id="reviews-title">Det säger våra kunder</h2>
+        <div class="reviews__score"><span class="review__stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></span><span>Badrum, fog, kök och tillbyggnad i Alingsås med omnejd</span></div>
+        <p class="reviews__demo" data-todo="omdomen">Exempelomdömen i demoversionen. Byts mot riktiga omdömen från kunder och Google före lansering.</p>
+        <div class="reviews__nav">
+          <button class="reviews__btn" type="button" data-dir="-1" aria-label="Föregående omdöme"><span style="display:inline-flex;transform:scaleX(-1)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button>
+          <button class="reviews__btn" type="button" data-dir="1" aria-label="Nästa omdöme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        </div>
+      </div>
+      <ul class="reviews__track" tabindex="0" aria-label="Omdömen, scrolla i sidled">
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Miguel fogade om hela duschen och bytte silikonfogarna runt badkaret. Han tog bort allt gammalt först och visade hur det såg ut bakom. Rent och prydligt när han gick.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">A</span><span><strong>Anna L.</strong><small>Alingsås · Badrum</small></span></div>
+          </li>
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Vi hade spruckna fogar runt fönstren på tegelfasaden. Fick en tydlig offert och arbetet gjordes på dagarna som var bestämda. Inga överraskningar på fakturan.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">J</span><span><strong>Johan E.</strong><small>Lerum · Fasadfog</small></span></div>
+          </li>
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Byggde ut köket med tolv kvadrat. Det var skönt att ha en person att ringa för allt, från grund till lister. Han stämde av med oss innan varje ändring.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">M</span><span><strong>Maria & Per S.</strong><small>Alingsås · Tillbyggnad</small></span></div>
+          </li>
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Kakel och fogar bakom spis och bänk. Snyggt jobbat med raka linjer och han skyddade golv och luckor ordentligt.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">K</span><span><strong>Karin H.</strong><small>Vårgårda · Kök</small></span></div>
+          </li>
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Renoverade hallen och ett sovrum. Bra koll på ROT-avdraget och allt stod tydligt i offerten. Rekommenderas till grannar och vänner.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">E</span><span><strong>Erik N.</strong><small>Sollebrunn · Renovering</small></span></div>
+          </li>
+          <li class="review">
+            <div class="review__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg></div>
+            <blockquote class="review__text"><p>Smyckesfogar runt alla fönster och dörrar inne. Ser ut som nytt och det drar inte längre vid fönstren.</p></blockquote>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">L</span><span><strong>Lena B.</strong><small>Floda · Smyckesfog</small></span></div>
+          </li>
+      </ul>
     </div>
   </section>
 
@@ -239,6 +295,7 @@
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Lokalt i Alingsås</li>
         </ul>
         <ul class="quote-band__contact">
+          <li><span>Telefon</span><a href="tel:+46722003619">072-200 36 19</a></li>
           <li><span>E-post</span><a href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a></li>
           <li><span>Ort</span>Alingsås</li>
         </ul>
@@ -309,7 +366,7 @@
           <li><a href="./integritet.html">Integritetspolicy</a></li>
         </ul></div>
         <div><h3>Kontakt</h3><ul>
-          <li><a href="./kontakt.html" data-todo="telefon">[Telefonnummer]</a></li>
+          <li><a href="tel:+46722003619">072-200 36 19</a></li>
           <li><a href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a></li>
           <li><span>Solvändegatan 2D<br>441 58 Alingsås</span></li>
         </ul></div>
@@ -321,9 +378,9 @@
     </div>
   </div>
 </footer>
-<script src="./assets/js/leads.js?v=1796659863" defer></script>
-<script src="./assets/js/site.js?v=1796659863" defer></script>
-<script src="./assets/js/home.js?v=1796659863" defer></script>
+<script src="./assets/js/leads.js?v=1796660749" defer></script>
+<script src="./assets/js/site.js?v=1796660749" defer></script>
+<script src="./assets/js/home.js?v=1796660749" defer></script>
 
 </body>
 </html>
