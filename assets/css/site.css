@@ -333,3 +333,20 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
 .ft--fogpatron{left:74.85%;bottom:14.89vw;width:12.90vw;transform:translate(-50%,50%) rotate(1.9deg)}
 .ft--fogspruta{left:89.00%;bottom:12.00vw;width:34.00vw;transform:translate(-50%,50%) rotate(-30.0deg)}
 @media (max-width:767px){.footer-art{height:60vw;bottom:96px}.footer-art .ft{display:none}.footer-art .ft--m-gun{display:block;left:76%;bottom:20vw;width:86vw;transform:translate(-50%,50%) rotate(-30deg)}.footer-art .ft--m-hammer{display:block;left:22%;bottom:9vw;width:50vw;transform:translate(-50%,50%) rotate(0deg)}.site-footer__top,body:has(.quote-band) .site-footer__top{padding-bottom:54vw}}
+
+/* ---------- Logga: korsade verktyg ---------- */
+.logo{gap:10px}
+.logo__mark{width:44px;height:44px;flex:none;color:var(--c-green);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible;--logo-bg:var(--c-paper)}
+.logo__mark .f{fill:var(--logo-bg)}
+.logo__mark .ko{fill:var(--logo-bg);stroke:var(--logo-bg);stroke-width:6.5}
+.logo__text{font-weight:700;letter-spacing:-.01em;font-size:1.375rem;text-transform:none}
+.logo__text small{text-transform:uppercase;letter-spacing:.22em;font-size:.6rem;font-weight:600;margin-top:4px}
+.site-footer__logo{flex-direction:row!important;align-items:center;gap:16px}
+.site-footer__logo .logo__mark{width:64px;height:64px;color:var(--c-mint);stroke-width:2.1;--logo-bg:var(--c-forest-2)}
+.site-footer__logo-text{display:flex;flex-direction:column;line-height:1}
+.site-footer__logo-text span{font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--c-mint);margin-top:8px}
+@media (max-width:480px){.logo__mark{width:34px;height:34px}}
+
+/* ---------- Mer inzoomat på stora skärmar ---------- */
+@media (min-width:1280px){html{font-size:clamp(16px,calc(4px + 1vw),20px)}}
+:root{--container:min(1600px,100%)}

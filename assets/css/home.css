@@ -134,3 +134,28 @@
   .hero__plate{margin-top:calc(var(--s-10) * -1.25)}
 }
 .hero__ph img{object-position:62% 35%}
+
+/* ---------- Hero i helskärm ---------- */
+.hero{position:relative}
+.hero__ph{height:calc(100svh - var(--header-h));min-height:520px;max-height:none}
+.hero__ph img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){
+  .hero__ph{height:calc(78svh - var(--header-h));min-height:420px}
+}
+@media (min-width:768px){
+  .hero__bar{position:absolute;left:0;right:0;bottom:0;background:transparent;padding-bottom:var(--s-6)}
+  .hero__plate{margin-top:0}
+  .hero__quick{background:var(--c-mint);padding:var(--s-5) var(--s-6)}
+}
+@media (min-width:1024px){
+  .hero__bar{padding-bottom:var(--s-7)}
+  .hero__bar-inner{align-items:end}
+  .hero__plate{margin-top:0}
+  .hero__quick{padding:var(--s-6) var(--s-6);justify-content:flex-start}
+  .hero__quick-label{text-align:left}
+}
+@media (min-width:1024px){
+  .hero__bar-inner{grid-template-columns:minmax(0,1fr) auto}
+  .hero__plate{max-width:min(640px,46vw);padding:var(--s-7) var(--s-7)}
+  .hero__quick{max-width:440px}
+}
