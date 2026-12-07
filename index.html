@@ -15,8 +15,8 @@
 <meta property="og:title" content="MJC Bygg &amp; Fog – fogning, renovering och tillbyggnad i Alingsås">
 <meta property="og:description" content="Fogning, husrenovering och tillbyggnad i Alingsås. Begär en offert för ert projekt.">
 <meta property="og:url" content="https://www.mjcbyggofog.se/">
-<link rel="stylesheet" href="./assets/css/site.css?v=1796675419">
-<link rel="stylesheet" href="./assets/css/home.css?v=1796675419">
+<link rel="stylesheet" href="./assets/css/site.css?v=1796675660">
+<link rel="stylesheet" href="./assets/css/home.css?v=1796675660">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"MJC Bygg & Fog Service","telephone":"+46722003619","email":"miguel.carlsson@live.se","address":{"@type":"PostalAddress","streetAddress":"Solvändegatan 2D","postalCode":"441 58","addressLocality":"Alingsås","addressCountry":"SE"},"url":"https://www.mjcbyggofog.se/"}
 </script>
@@ -245,48 +245,31 @@
   </section>
 
   <!-- 8. Offertformulär -->
-  <section class="qnew" id="offert" aria-labelledby="quote-title">
-    <div class="wrap">
-      <div class="qnew__head">
-        <div>
-          <span class="eyebrow">Offertförfrågan</span>
-          <h2 class="h-display" id="quote-title">Berätta vad som ska göras</h2>
-        </div>
-        <p class="qnew__lead">Tre korta steg, sedan hör vi av oss. Offerten är kostnadsfri och ni förbinder er inte till något.</p>
+  <section class="qs" id="offert" aria-labelledby="quote-title">
+    <div class="wrap qs__grid">
+      <div class="qs__intro">
+        <span class="eyebrow">Offertförfrågan</span>
+        <h2 class="h-display" id="quote-title">Berätta vad som ska göras</h2>
+        <p class="qs__lead">Skriv några rader så hör vi av oss. Offerten är kostnadsfri.</p>
+        <p class="qs__direct">Hellre prata direkt?<br><a href="tel:+46722003619">072-200 36 19</a><br><a href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a></p>
       </div>
-      <div class="qnew__grid">
-        <div class="qnew__form">
-          <!-- Prototyp: sparas via MJCLeads (localStorage) och syns i /admin/. Koppla till riktig mottagare före lansering. -->
-          <form class="qform" data-demo data-source="startsida" action="#" method="post">
-            <fieldset class="qform__full qpills"><legend>Vad gäller det?</legend><span class="qtiles"><label class="qpill"><input type="radio" name="typ" value="Bygg" required><span><img src="https://images.pexels.com/photos/1249611/pexels-photo-1249611.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800" alt="" width="800" height="533" loading="lazy" decoding="async"><b>Bygg</b></span></label><label class="qpill"><input type="radio" name="typ" value="Fog" required><span><img src="https://images.pexels.com/photos/5691622/pexels-photo-5691622.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800" alt="" width="800" height="533" loading="lazy" decoding="async"><b>Fog</b></span></label><label class="qpill"><input type="radio" name="typ" value="Entreprenad" required><span><img src="https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800" alt="" width="800" height="533" loading="lazy" decoding="async"><b>Entreprenad</b></span></label><label class="qpill"><input type="radio" name="typ" value="Annat" required><span class="qtile--plain"><b>Annat</b></span></label></span></fieldset>
-            <div class="field"><label for="q-namn">Namn</label><input id="q-namn" name="namn" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="q-tel">Telefon</label><input id="q-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
-            <div class="field"><label for="q-epost">E-post</label><input id="q-epost" name="epost" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="q-ort">Ort <small>(valfritt)</small></label><input id="q-ort" name="ort" type="text" autocomplete="address-level2"></div>
-            <div class="field qform__full"><label for="q-besk">Beskriv jobbet</label><textarea id="q-besk" name="beskrivning" rows="4" required placeholder="Vad ska göras, ungefär hur stort och när?"></textarea></div>
-            <div class="qform__full qform__checks">
-              <label class="consent"><input type="checkbox" name="rot" value="ja"> <span>Jag är privatperson och vill nyttja ROT-avdrag</span></label>
-              <label class="consent"><input type="checkbox" name="samtycke" value="ja" required> <span>Jag godkänner att MJC Bygg &amp; Fog behandlar mina uppgifter enligt <a href="./integritet.html">integritetspolicyn</a></span></label>
-            </div>
-            <div class="qform__full qform__submit"><button class="btn btn--mint" type="submit">Skicka förfrågan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
-            <p class="qform__full qform__msg" data-msg hidden tabindex="-1" role="status">Tack, vi har tagit emot er förfrågan och återkommer så snart vi kan.</p>
-          </form>
+      <!-- Prototyp: sparas via MJCLeads (localStorage) och syns i /admin/. Koppla till riktig mottagare före lansering. -->
+      <form class="qform qs__form" data-demo data-nosteps data-source="startsida" action="#" method="post">
+        <fieldset class="qs__pills"><legend>Vad gäller det?</legend><label class="qs__pill"><input type="radio" name="typ" value="Bygg" required><span>Bygg</span></label><label class="qs__pill"><input type="radio" name="typ" value="Fog" required><span>Fog</span></label><label class="qs__pill"><input type="radio" name="typ" value="Entreprenad" required><span>Entreprenad</span></label><label class="qs__pill"><input type="radio" name="typ" value="Annat" required><span>Annat</span></label></fieldset>
+        <div class="qs__row">
+          <div class="qs__f"><label for="q-namn">Namn</label><input id="q-namn" name="namn" type="text" autocomplete="name" required></div>
+          <div class="qs__f"><label for="q-tel">Telefon</label><input id="q-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
         </div>
-        <aside class="qnew__side on-dark" aria-label="Kontakta MJC direkt">
-          <div class="qnew__img"><img src="https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800" alt="" width="800" height="533" loading="lazy" decoding="async"></div>
-          <div class="qnew__sidebody">
-            <p class="qnew__ey">Hellre prata direkt?</p>
-            <a class="qnew__phone" href="tel:+46722003619">072-200 36 19</a>
-            <a class="qnew__mail" href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a>
-            <ul class="qnew__trust">
-              <li>Godkänd för F-skatt</li>
-              <li>Kostnadsfri offert</li>
-              <li>ROT-avdrag</li>
-              <li>Alingsås med omnejd</li>
-            </ul>
-          </div>
-        </aside>
-      </div>
+        <div class="qs__row">
+          <div class="qs__f"><label for="q-epost">E-post</label><input id="q-epost" name="epost" type="email" autocomplete="email" required></div>
+          <div class="qs__f"><label for="q-ort">Ort <small>(valfritt)</small></label><input id="q-ort" name="ort" type="text" autocomplete="address-level2"></div>
+        </div>
+        <div class="qs__f"><label for="q-besk">Beskriv jobbet</label><textarea id="q-besk" name="beskrivning" rows="4" required placeholder="Vad ska göras, ungefär hur stort och när?"></textarea></div>
+        <label class="qs__check"><input type="checkbox" name="rot" value="ja"><span>Jag är privatperson och vill använda ROT-avdrag</span></label>
+        <label class="qs__check"><input type="checkbox" name="samtycke" value="ja" required><span>Jag godkänner att MJC Bygg &amp; Fog behandlar mina uppgifter enligt <a href="./integritet.html">integritetspolicyn</a></span></label>
+        <div class="qform__submit"><button class="btn qs__btn" type="submit">Skicka förfrågan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="qform__msg" data-msg hidden tabindex="-1" role="status">Tack, vi har tagit emot er förfrågan och återkommer så snart vi kan.</p>
+      </form>
     </div>
   </section>
 
@@ -348,11 +331,11 @@
     </div>
   </div>
 </footer>
-<script src="./assets/js/leads.js?v=1796675419" defer></script>
-<script src="./assets/js/content.js?v=1796675419" defer></script>
-<script src="./assets/js/site.js?v=1796675419" defer></script>
-<script src="./assets/js/home.js?v=1796675419" defer></script>
-<script src="./assets/js/reviews.js?v=1796675419" defer></script>
+<script src="./assets/js/leads.js?v=1796675660" defer></script>
+<script src="./assets/js/content.js?v=1796675660" defer></script>
+<script src="./assets/js/site.js?v=1796675660" defer></script>
+<script src="./assets/js/home.js?v=1796675660" defer></script>
+<script src="./assets/js/reviews.js?v=1796675660" defer></script>
 
 </body>
 </html>

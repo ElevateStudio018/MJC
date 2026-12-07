@@ -122,7 +122,7 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
     ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('is-over');}));
     drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){inp.files=e.dataTransfer.files;show();}});};
   const stepify=f=>{
-    if(f.dataset.steps)return;f.dataset.steps='1';
+    if(f.dataset.steps||f.hasAttribute('data-nosteps'))return;f.dataset.steps='1';
     const q=s=>f.querySelector(s), id=(f.querySelector('input[id]')||{id:'x'}).id.split('-')[0];
     const groups=[
       ['Vad gäller det?',[q('.qpills'),q('textarea').closest('.field')]],
