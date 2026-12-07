@@ -159,3 +159,15 @@
   .hero__plate{max-width:min(640px,46vw);padding:var(--s-7) var(--s-7)}
   .hero__quick{max-width:440px}
 }
+
+/* ---------- Hero: alltid exakt skärmhöjd ---------- */
+.hero{position:relative;height:calc(100svh - var(--header-h));min-height:520px;overflow:hidden}
+.hero__media,.hero__ph{position:absolute;inset:0;height:100%!important;min-height:0!important;max-height:none!important}
+.hero__bar{position:absolute;left:0;right:0;bottom:0;background:transparent;padding-bottom:var(--s-6)}
+.hero__plate{margin-top:0!important}
+@media (max-width:767px){
+  .hero__bar{padding-bottom:var(--s-4)}
+  .hero__quick{display:none}
+  .hero__plate{padding:var(--s-6) var(--s-5)}
+}
+@media (min-width:1024px){.hero__title{font-size:clamp(3rem,1.5rem + 3.6vw,5.5rem)}.hero__plate{max-width:min(760px,50vw)}}

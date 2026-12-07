@@ -350,3 +350,20 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
 /* ---------- Mer inzoomat på stora skärmar ---------- */
 @media (min-width:1280px){html{font-size:clamp(16px,calc(4px + 1vw),20px)}}
 :root{--container:min(1600px,100%)}
+
+/* ---------- Tjockare navbar + större logga ---------- */
+:root{--header-h:96px}
+.site-header__bar{min-height:var(--header-h)}
+.logo{gap:14px}
+.logo__mark{width:58px;height:58px;stroke-width:2.2}
+.logo__text{font-size:1.75rem}
+.logo__text small{font-size:.66rem;margin-top:5px}
+.site-header .btn{min-height:52px;padding-inline:1.75rem}
+.site-header__call,.menu-btn__icon{width:52px;height:52px}
+@media (max-width:767px){
+  :root{--header-h:76px}
+  .logo__mark{width:46px;height:46px}
+  .logo__text{font-size:1.4rem}
+  .site-header .btn{min-height:46px;padding-inline:1.1rem}
+  .site-header__call,.menu-btn__icon{width:46px;height:46px}
+}
