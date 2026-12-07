@@ -94,7 +94,7 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
     const upd=()=>{tick=false;const r=ch.getBoundingClientRect(), line=innerHeight*.6, R=200;
       ch.style.setProperty('--p',Math.min(1,Math.max(0,(line-r.top)/r.height)).toFixed(4));
       steps.forEach(s=>{const n=s.querySelector('.cstep__node').getBoundingClientRect(), c=n.top+n.height/2;
-        const np=Math.min(1,Math.max(0,(line-(c-R))/R));s.style.setProperty('--np',np.toFixed(3));s.classList.toggle('is-on',np>=1);});};
+        const np=Math.min(1,Math.max(0,(line-(c-R))/R));s.style.setProperty('--np',np.toFixed(3));if(np>=.98)s.classList.add('is-on');});};
     const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd);}};
     addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
   });
@@ -165,3 +165,20 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
 })();
 /* Omdömen: pilknappar */
 document.querySelectorAll('.reviews').forEach(r=>{const t=r.querySelector('.reviews__track');r.querySelectorAll('.reviews__btn').forEach(b=>b.addEventListener('click',()=>{const c=t.querySelector('.review');t.scrollBy({left:(+b.dataset.dir)*(c.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));});
+
+/* Intro: orden fylls i vid scroll */
+(()=>{const t=document.querySelector('[data-words]');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ws=[...t.querySelectorAll('.w')];t.classList.add('is-js');let tk=false;
+  const upd=()=>{tk=false;const r=t.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*ws.length*1.1);ws.forEach((w,i)=>w.classList.toggle('is-lit',i<n));};
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+/* Fokus: flikar */
+document.querySelectorAll('.focus2').forEach(sec=>{const tabs=[...sec.querySelectorAll('.ftab')];
+  const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('is-active',on);if(on){p.classList.remove('is-anim');void p.offsetWidth;p.classList.add('is-anim');}});};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();sel(n);}});});});
+/* Omdömen: ett citat i taget, byts automatiskt */
+document.querySelectorAll('.rv2').forEach(sec=>{const who=[...sec.querySelectorAll('.rv2__who')],sl=[...sec.querySelectorAll('.rv2__slide')];const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;
+  const go=n=>{i=(n+who.length)%who.length;who.forEach((w,k)=>{w.classList.toggle('is-active',k===i);});sl.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.setAttribute('aria-hidden',k!==i);});};
+  who.forEach((w,k)=>w.addEventListener('click',()=>go(k)));
+  if(!RM)who.forEach(w=>w.querySelector('.rv2__bar').addEventListener('animationend',()=>go(i+1)));
+  else sec.querySelectorAll('.rv2__bar').forEach(b=>b.style.display='none');
+  sec.addEventListener('focusin',()=>sec.classList.add('is-paused'));sec.addEventListener('focusout',()=>sec.classList.remove('is-paused'));});
