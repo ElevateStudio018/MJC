@@ -1,0 +1,21 @@
+# MJC Bygg & Fog Service
+
+> MJC Bygg & Fog Service är en enskild firma i Alingsås, godkänd för F-skatt. Firman utför fogning i byggnader – badrum, kök, smygfogar och fasader – samt husrenoveringar och tillbyggnader. Offertförfrågan görs via kontaktsidan.
+
+## Tjänster
+
+- [Fog](https://www.mjcbyggofog.se/tjanster/fog.html): fogar i badrum och kök, smygfogar runt fönster och dörrar, fasadfog och byte av gammal fog.
+- [Bygg](https://www.mjcbyggofog.se/tjanster/bygg.html): husrenoveringar och tillbyggnader.
+- [Entreprenad](https://www.mjcbyggofog.se/tjanster/entreprenad.html): större uppdrag med en kontaktperson från offert till överlämning.
+- [Alla tjänster](https://www.mjcbyggofog.se/tjanster/)
+
+## Företaget
+
+- [Om oss](https://www.mjcbyggofog.se/om-oss.html)
+- [Integritetspolicy](https://www.mjcbyggofog.se/integritet.html)
+
+## Kontakt
+
+- [Kontakt och offertförfrågan](https://www.mjcbyggofog.se/kontakt.html)
+- E-post: miguel.carlsson@live.se
+- Adress: Solvändegatan 2D, 441 58 Alingsås

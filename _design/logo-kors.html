@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>MJC – korsade verktyg</title>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'General Sans',sans-serif;background:#ecebe6;color:#183A2E}
+h1{font-size:44px;margin:44px 40px 4px;letter-spacing:-.02em}
+.lead{margin:0 40px 28px;color:#4b5d55;max-width:780px}
+.row{display:grid;grid-template-columns:230px 1.3fr 1.1fr .8fr .9fr;gap:12px;margin:0 40px 12px;background:#fff;border-radius:18px;padding:12px}
+.meta{padding:10px 8px}.meta em{font-style:normal;font-size:12px;letter-spacing:.1em;color:#1E7A52;font-weight:600}
+.meta h2{margin:4px 0 6px;font-size:21px}.meta p{margin:0;font-size:13.5px;line-height:1.45;color:#4b5d55}
+.card{border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:170px;--bg:#fff}
+.dark{background:#183A2E;color:#C3F0C8;--bg:#183A2E}.light{background:#F4F3EE;color:#1E7A52;--bg:#F4F3EE}
+.mint{background:#C3F0C8;color:#183A2E;--bg:#C3F0C8}
+svg.sym{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:var(--sw,1.6);overflow:visible}
+.ko{stroke:var(--bg);fill:var(--bg);stroke-width:calc(var(--sw,1.6) + 2.6px)}
+.sym .f{fill:var(--bg)}
+.lock{display:flex;align-items:center;gap:14px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:8px}.stack .word{align-items:center}
+.word{display:flex;flex-direction:column;line-height:1}.word b{font-weight:700;font-size:40px;letter-spacing:-.035em}
+.word span{font-weight:600;font-size:10.5px;letter-spacing:.24em;margin-top:6px;text-transform:uppercase}
+.dark .word b{color:#fff}.light .word b,.mint .word b{color:#183A2E}.stack .word b{font-size:30px}.stack .word span{font-size:8.5px}
+.ico{gap:14px;align-items:flex-end;padding-bottom:34px;background:#F4F3EE}
+.ic{border-radius:22%;background:#183A2E;color:#C3F0C8;display:flex;align-items:center;justify-content:center;--bg:#183A2E}
+.big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 40px 40px}
+.big .card{min-height:360px}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+  <!-- Hammare, stående, huvudet uppåt -->
+  <symbol id="hammer" viewBox="0 0 48 48" overflow="visible">
+    <g class="ko"><rect x="21.75" y="11" width="4.5" height="32" rx="2.25"/><rect x="12.5" y="4.5" width="23" height="8" rx="2.2"/></g>
+    <rect class="f" x="21.75" y="11" width="4.5" height="32" rx="2.25"/>
+    <rect class="f" x="12.5" y="4.5" width="23" height="8" rx="2.2"/>
+    <path d="M17 4.5v8" />
+  </symbol>
+  <!-- Spackelspade, stående, bladet uppåt -->
+  <symbol id="knife" viewBox="0 0 48 48" overflow="visible">
+    <path class="f" d="M16.4 4h15.2a1 1 0 0 1 1 1.15L30.4 17H17.6L15.4 5.15A1 1 0 0 1 16.4 4z"/>
+    <rect class="f" x="20" y="17" width="8" height="4" rx="1"/>
+    <rect class="f" x="21.4" y="21" width="5.2" height="22" rx="2.6"/>
+    <circle cx="24" cy="38.6" r="1"/>
+  </symbol>
+  <!-- Fogspruta, stående, pipen uppåt -->
+  <symbol id="gun" viewBox="0 0 48 48" overflow="visible">
+    <g class="ko"><rect x="19.5" y="9" width="9" height="24" rx="1.8"/></g>
+    <path class="f" d="M22 9l2-6 2 6"/>
+    <rect class="f" x="19.5" y="9" width="9" height="24" rx="1.8"/>
+    <path d="M18.5 33.5h11M24 33.5V41"/><circle cx="24" cy="43" r="2"/>
+    <path d="M27 33.5l3.2 7" />
+  </symbol>
+
+  <symbol id="x1" viewBox="0 0 48 48" overflow="visible">
+    <use href="#knife" transform="rotate(45 24 24) translate(0 -1.8)"/><use href="#hammer" transform="rotate(-45 24 24) translate(0 -1.8)"/>
+  </symbol>
+  <symbol id="x2" viewBox="0 0 48 48" overflow="visible">
+    <circle cx="24" cy="24" r="22.5"/>
+    <g transform="translate(24 24) scale(.8) translate(-24 -24)"><use href="#knife" transform="rotate(45 24 24) translate(0 -1.8)"/><use href="#hammer" transform="rotate(-45 24 24) translate(0 -1.8)"/></g>
+  </symbol>
+  <symbol id="x3" viewBox="0 0 48 48" overflow="visible">
+    <rect x="1.5" y="1.5" width="45" height="45" rx="12"/>
+    <g transform="translate(24 24) scale(.78) translate(-24 -24)"><use href="#knife" transform="rotate(45 24 24) translate(0 -1.8)"/><use href="#hammer" transform="rotate(-45 24 24) translate(0 -1.8)"/></g>
+  </symbol>
+  <symbol id="x4" viewBox="0 0 48 48" overflow="visible">
+    <use href="#gun" transform="rotate(45 24 24) translate(0 -1.8)"/><use href="#hammer" transform="rotate(-45 24 24) translate(0 -1.8)"/>
+  </symbol>
+  <symbol id="x5" viewBox="0 0 48 48" overflow="visible">
+    <circle cx="24" cy="24" r="22.5"/><circle cx="24" cy="24" r="19" opacity=".45"/>
+    <g transform="translate(24 24) scale(.74) translate(-24 -24)"><use href="#gun" transform="rotate(45 24 24) translate(0 -1.8)"/><use href="#hammer" transform="rotate(-45 24 24) translate(0 -1.8)"/></g>
+  </symbol>
+</svg>
+
+<h1>MJC – korsade verktyg</h1>
+<p class="lead">Omritad från grunden på ett 48-rutnät: samma streckbredd överallt, runda hörn, symmetriskt kors med mittpunkten exakt i centrum. Där verktygen korsar varandra får det övre verktyget en liten luft runt sig, så att korset läses rent även i favicon-storlek.</p>
+
+<div class="big">
+  <div class="card dark"><svg class="sym" width="220" height="220" style="--sw:1.4"><use href="#x1"/></svg></div>
+  <div class="card light"><svg class="sym" width="220" height="220" style="--sw:1.4"><use href="#x2"/></svg></div>
+  <div class="card mint"><svg class="sym" width="220" height="220" style="--sw:1.4"><use href="#x4"/></svg></div>
+</div>
+
+<script>
+const V=[
+ ['x1','A · Rent kors','Hammare och spackelspade i kors, utan ram. Renast och mest flexibel.'],
+ ['x2','B · Kors i cirkel','Samma kors i en tunn ring. Blir ett märke – bra på jacka, bil och profilbild.'],
+ ['x3','C · Kors i ruta','Korset i en rundad ruta. Passar som app-ikon och ser stadigt ut.'],
+ ['x4','D · Hammare + fogspruta','Hammaren korsad med en fogspruta i stället. Säger "bygg och fog" mest bokstavligt.'],
+ ['x5','E · Sigill','Hammare + fogspruta i dubbel ring. Mest "hantverksemblem".'],
+];
+const s=(id,w,sw)=>`<svg class="sym" width="${w}" height="${w}" style="--sw:${sw}"><use href="#${id}"/></svg>`;
+const word=`<div class="word"><b>MJC</b><span>Bygg &amp; Fog</span></div>`;
+for(const [id,t,d] of V){
+ document.write(`<section class="row"><div class="meta"><em>${id.toUpperCase()}</em><h2>${t}</h2><p>${d}</p></div>
+ <div class="card dark"><div class="lock">${s(id,62,1.6)}${word}</div></div>
+ <div class="card light"><div class="lock">${s(id,54,1.7)}${word}</div></div>
+ <div class="card mint"><div class="stack">${s(id,60,1.6)}${word}</div></div>
+ <div class="card ico"><div class="ic" style="width:72px;height:72px">${s(id,50,1.8)}</div><div class="ic" style="width:32px;height:32px">${s(id,25,2.6)}</div><div class="ic" style="width:16px;height:16px;border-radius:3px">${s(id,14,3.2)}</div></div>
+ </section>`);
+}
+</script>
+</body></html>

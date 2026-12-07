@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | MJC Bygg &amp; Fog</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+</head>
+<body>
+<!--
+  DEMO-INLOGGNING – ENDAST PROTOTYP.
+  Lösenordet kontrolleras i webbläsaren (admin.js) och syns för alla som läser källkoden.
+  Det skyddar ingenting. Före skarp drift ska detta ersättas med riktig autentisering
+  (t.ex. Supabase Auth) och data flyttas från localStorage till en databas med behörighetsregler.
+  All data i panelen ligger i dag bara i den här webbläsarens localStorage.
+-->
+
+<!-- Inloggning -->
+<section class="login" id="login" aria-labelledby="login-title" hidden>
+  <form class="login__box" id="login-form" novalidate>
+    <p class="brand">MJC<small>Bygg &amp; Fog</small></p>
+    <h1 id="login-title" class="login__title">Logga in i admin</h1>
+    <div class="field">
+      <label for="login-pw">Lösenord</label>
+      <input id="login-pw" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <p class="field-error" id="login-error" role="alert" hidden>Fel lösenord. Försök igen.</p>
+    <button class="btn btn--dark btn--block" type="submit">Logga in</button>
+    <p class="demo-note">Demo-inloggning. Lösenordet kontrolleras i webbläsaren och ger inget riktigt skydd. Ersätts med riktig autentisering före lansering.</p>
+  </form>
+</section>
+
+<!-- Panel -->
+<div class="app" id="app" hidden>
+  <a class="skip" href="#main">Hoppa till innehåll</a>
+  <aside class="sidebar">
+    <div class="sidebar__head">
+      <p class="brand brand--light">MJC<small>Bygg &amp; Fog</small></p>
+      <span class="sidebar__tag">Admin</span>
+    </div>
+    <nav class="nav" aria-label="Adminmeny">
+      <a class="nav__link" href="#oversikt" data-view="oversikt">Översikt</a>
+      <a class="nav__link" href="#forfragningar" data-view="forfragningar">Förfrågningar <span class="nav__badge" id="nav-new" hidden></span></a>
+      <a class="nav__link" href="#projekt" data-view="projekt">Projekt</a>
+      <a class="nav__link" href="#installningar" data-view="installningar">Inställningar</a>
+    </nav>
+    <div class="sidebar__foot">
+      <a class="sidebar__site" href="../index.html">Till hemsidan</a>
+      <button class="btn btn--ghost-light btn--sm" type="button" id="logout">Logga ut</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="demo-banner" role="note">
+      <strong>Demoläge.</strong> Inloggningen är en prototyp och all data ligger bara i den här webbläsarens localStorage. Se Inställningar för vad som krävs för skarp drift.
+    </div>
+
+    <!-- Översikt -->
+    <section class="view" id="view-oversikt" data-view-panel="oversikt" aria-labelledby="h-oversikt">
+      <header class="view__head">
+        <h1 id="h-oversikt">Översikt</h1>
+        <div class="view__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="fill-test">Fyll med exempeldata</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-action="clear-test">Rensa testdata</button>
+        </div>
+      </header>
+      <div id="overview"></div>
+    </section>
+
+    <!-- Förfrågningar -->
+    <section class="view" id="view-forfragningar" data-view-panel="forfragningar" aria-labelledby="h-leads" hidden>
+      <header class="view__head">
+        <h1 id="h-leads">Förfrågningar</h1>
+        <div class="view__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="export-csv">Exportera CSV</button>
+        </div>
+      </header>
+      <div class="filters" role="search">
+        <div class="field field--grow">
+          <label for="f-search">Sök</label>
+          <input id="f-search" type="search" placeholder="Namn, ort, telefon, e-post eller meddelande">
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status"></select>
+        </div>
+        <div class="field">
+          <label for="f-service">Tjänst</label>
+          <select id="f-service"></select>
+        </div>
+        <div class="field">
+          <label for="f-sort">Sortering</label>
+          <select id="f-sort">
+            <option value="created-desc">Nyast först</option>
+            <option value="created-asc">Äldst först</option>
+            <option value="name-asc">Namn A–Ö</option>
+            <option value="status">Status</option>
+            <option value="city-asc">Ort A–Ö</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="lead-count" aria-live="polite"></p>
+      <div id="lead-list"></div>
+    </section>
+
+    <!-- Projekt -->
+    <section class="view" id="view-projekt" data-view-panel="projekt" aria-labelledby="h-proj" hidden>
+      <header class="view__head">
+        <h1 id="h-proj">Projekt</h1>
+        <div class="view__actions">
+          <button class="btn btn--dark btn--sm" type="button" data-action="new-project">Nytt projekt</button>
+        </div>
+      </header>
+      <p class="view__intro">Projekt som markeras som publicerade kan visas på projektsidan när den kopplas till samma datalager (MJCProjects).</p>
+      <div id="project-list"></div>
+    </section>
+
+    <!-- Inställningar -->
+    <section class="view" id="view-installningar" data-view-panel="installningar" aria-labelledby="h-set" hidden>
+      <header class="view__head"><h1 id="h-set">Inställningar</h1></header>
+      <div class="panel-grid">
+        <section class="card" aria-labelledby="h-store">
+          <h2 id="h-store">Var data lagras</h2>
+          <p>All data sparas i den här webbläsarens localStorage. Den finns inte på någon server, syns inte på andra datorer och försvinner om webbläsardata rensas.</p>
+          <dl class="kv" id="storage-info"></dl>
+        </section>
+        <section class="card" aria-labelledby="h-backup">
+          <h2 id="h-backup">Export och backup</h2>
+          <p>CSV öppnas i Excel eller Numbers. JSON är en fullständig backup av förfrågningar och projekt som kan läsas in igen.</p>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button" data-action="export-csv">Exportera CSV</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-action="export-json">Exportera JSON</button>
+            <label class="btn btn--ghost btn--sm file-btn">Importera JSON
+              <input type="file" accept="application/json,.json" id="import-json" class="sr-only">
+            </label>
+          </div>
+          <p class="hint">Import ersätter nuvarande data. Exportera först om du vill behålla den.</p>
+        </section>
+        <section class="card" aria-labelledby="h-test">
+          <h2 id="h-test">Testdata</h2>
+          <p>Skapar sex förfrågningar märkta som test (Testkund 1–6) för att visa hur panelen fungerar. Riktiga förfrågningar påverkas inte.</p>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button" data-action="fill-test">Fyll med exempeldata</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-action="clear-test">Rensa testdata</button>
+          </div>
+        </section>
+        <section class="card card--wide" aria-labelledby="h-prod">
+          <h2 id="h-prod">Det här behövs för skarp drift</h2>
+          <ol class="steps">
+            <li><strong>Riktig inloggning.</strong> Ersätt demo-lösenordet med t.ex. Supabase Auth (e-post och lösenord eller magisk länk). Lösenordet i koden ger inget skydd i dag.</li>
+            <li><strong>Databas.</strong> Spara förfrågningar och projekt i en databas (t.ex. Supabase Postgres) med radregler så att bara inloggad admin kan läsa och ändra. leads.js och projects-store.js byts då mot API-anrop med samma format.</li>
+            <li><strong>Formulären på hemsidan.</strong> MJCLeads.save() ska skicka till databasen eller en formulärtjänst, inte till besökarens webbläsare. I dag hamnar en förfrågan bara i den webbläsare där den skickades.</li>
+            <li><strong>Bildlagring.</strong> Ladda upp projektbilder till fillagring (t.ex. Supabase Storage) i stället för att spara dem som text i webbläsaren.</li>
+            <li><strong>Avisering.</strong> Mejl eller sms till firman när en ny förfrågan kommer in.</li>
+            <li><strong>GDPR.</strong> Bestäm hur länge förfrågningar sparas, rensa gamla regelbundet och beskriv hanteringen på integritetssidan.</li>
+            <li><strong>Backup.</strong> Automatisk säkerhetskopiering i databasen. Exportknapparna här är ett komplement.</li>
+          </ol>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Detaljvy förfrågan -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="lead-drawer" role="dialog" aria-modal="true" aria-labelledby="lead-drawer-title" hidden>
+  <header class="drawer__head">
+    <h2 id="lead-drawer-title">Förfrågan</h2>
+    <button class="icon-btn" type="button" data-close-drawer aria-label="Stäng detaljvy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="drawer__body" id="lead-drawer-body"></div>
+</aside>
+
+<!-- Projektformulär -->
+<aside class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="project-drawer-title" hidden>
+  <header class="drawer__head">
+    <h2 id="project-drawer-title">Nytt projekt</h2>
+    <button class="icon-btn" type="button" data-close-drawer aria-label="Stäng projektformulär">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <form class="drawer__body form" id="project-form" novalidate>
+    <div class="field">
+      <label for="p-title">Rubrik</label>
+      <input id="p-title" name="title" type="text" required maxlength="120">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="p-city">Ort</label>
+        <input id="p-city" name="city" type="text" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="p-category">Kategori</label>
+        <select id="p-category" name="category">
+          <option value="bygg">Bygg</option>
+          <option value="fog">Fog</option>
+          <option value="entreprenad">Entreprenad</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="p-desc">Beskrivning</label>
+      <textarea id="p-desc" name="description" rows="5" maxlength="2000"></textarea>
+    </div>
+    <div class="field">
+      <span class="label" id="p-image-label">Bild</span>
+      <div class="file-row">
+        <label class="btn btn--ghost btn--sm file-btn">Välj bild
+          <input id="p-image" name="image" type="file" accept="image/*" class="sr-only" aria-describedby="p-image-label p-file-name p-image-hint">
+        </label>
+        <span class="file-name" id="p-file-name">Ingen ny bild vald</span>
+      </div>
+      <p class="hint" id="p-image-hint">Skalas ned till högst 1600 px bredd och sparas som JPEG.</p>
+      <div class="img-preview" id="p-preview" hidden>
+        <img alt="Förhandsvisning av projektbild" id="p-preview-img">
+        <button class="btn btn--ghost btn--sm" type="button" id="p-remove-img">Ta bort bild</button>
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="published" id="p-published">
+      <span>Publicerad på hemsidan</span>
+    </label>
+    <p class="field-error" id="p-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button class="btn btn--dark" type="submit">Spara projekt</button>
+      <button class="btn btn--ghost" type="button" data-close-drawer>Avbryt</button>
+    </div>
+  </form>
+</aside>
+
+<!-- Bekräftelsedialog -->
+<dialog class="dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog">
+    <h2 id="confirm-title">Bekräfta</h2>
+    <p id="confirm-text"></p>
+    <div class="btn-row btn-row--end">
+      <button class="btn btn--ghost" value="cancel" type="submit">Avbryt</button>
+      <button class="btn btn--danger" value="ok" type="submit" id="confirm-ok">Radera</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../assets/js/leads.js"></script>
+<script src="../assets/js/projects-store.js"></script>
+<script src="../admin/admin.js"></script>
+</body>
+</html>

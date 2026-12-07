@@ -1,0 +1,86 @@
+/* Tjänstesidor: översikt + bygg/fog/entreprenad. Endast var(--tokens). */
+
+/* Gemensamt: bildplats fyller sin cell */
+.split__media,.hero__media{display:flex}
+.split__media > .ph,.hero__media > .ph{flex:1}
+
+/* Översikt: sidhuvud */
+.page-head{padding-block:var(--s-6) var(--s-7)}
+.page-head__grid{display:grid;gap:var(--s-5)}
+@media (min-width:1024px){
+  .page-head{padding-block:var(--s-7) var(--s-8)}
+  .page-head__grid{grid-template-columns:7fr 5fr;align-items:end;gap:var(--s-8)}
+}
+
+/* Översikt: tjänsterader, bild/text växelvis */
+.svc-rows{display:grid;gap:var(--tile-gap)}
+.svc-row .split__media > .ph{min-height:240px}
+.svc-row__keys{list-style:none;margin:0;padding:var(--s-4) 0 0;border-top:1px solid var(--c-line);display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);font-size:var(--fs-sm);color:var(--c-muted)}
+@media (min-width:768px){.svc-row .split__media > .ph{min-height:440px}}
+
+/* Tjänstesida: brödsmulor ovanför hero */
+.svc-crumbs{padding-top:var(--s-5)}
+.svc-crumbs .crumbs{margin-bottom:var(--s-4)}
+
+/* Hero: färgpanel + bildplats, tätt ihopfogade */
+.hero{display:grid;gap:var(--tile-gap)}
+.hero__panel{padding:var(--s-7) var(--s-5);display:flex;flex-direction:column;justify-content:center;gap:var(--s-5)}
+.hero__panel .eyebrow{margin-bottom:0}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-6);padding-top:var(--s-2)}
+.hero__media > .ph{min-height:240px}
+.hero--accent .hero__panel{border-top:var(--s-2) solid var(--c-mint)}
+.hero__meta{list-style:none;margin:var(--s-3) 0 0;padding:0;border-top:1px solid var(--c-line-dark);font-size:var(--fs-sm);font-weight:var(--fw-med);color:var(--c-mint)}
+.hero__meta li{padding-block:var(--s-2);border-bottom:1px solid var(--c-line-dark)}
+@media (min-width:768px){
+  .hero{grid-template-columns:1fr 1fr}
+  .hero__panel{padding:var(--s-8) var(--s-7)}
+  .hero__media > .ph{min-height:520px}
+}
+@media (min-width:1024px){
+  .hero{grid-template-columns:6fr 5fr}
+  .hero__meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0 var(--s-4);border-top:0}
+  .hero__meta li{border-top:1px solid var(--c-line-dark);border-bottom:0}
+}
+
+/* Det här gör vi: rubrik vänster, hårlinjelista höger */
+.svc-list{display:grid;gap:var(--s-6)}
+.svc-list__intro{display:flex;flex-direction:column;gap:var(--s-4);max-width:40ch}
+.rule-item{display:grid;gap:var(--s-2);padding-block:var(--s-5)}
+.rule-item h3{font-size:var(--fs-lg)}
+.rule-item p{color:var(--c-muted)}
+@media (min-width:768px){
+  .rule-item{grid-template-columns:5fr 7fr;gap:var(--s-6);align-items:baseline}
+}
+@media (min-width:1024px){
+  .svc-list{grid-template-columns:4fr 8fr;gap:var(--s-8)}
+  .svc-list__intro{position:sticky;top:calc(var(--header-h) + var(--s-6));align-self:start}
+}
+
+/* Arbetssätt: split */
+.split .split__media > .ph{min-height:260px}
+.split__text .eyebrow{margin-bottom:0}
+@media (min-width:768px){.split .split__media > .ph{min-height:480px}}
+
+/* Steg 01–04 */
+.steps-head{margin-bottom:var(--s-7)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-6)}
+.step{border-top:2px solid var(--c-forest);padding-top:var(--s-4);display:flex;flex-direction:column;gap:var(--s-2)}
+.step__num{font-size:var(--fs-xl);font-weight:var(--fw-med);line-height:var(--lh-tight);color:var(--c-green);margin-bottom:var(--s-3)}
+.step h3{font-size:var(--fs-md)}
+@media (min-width:768px){.steps{grid-template-columns:repeat(2,1fr);gap:var(--s-7) var(--s-6)}}
+@media (min-width:1024px){.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* Vanliga frågor: tvåkolumn */
+.faq{display:grid;gap:var(--s-6)}
+.faq__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4);max-width:40ch}
+.faq__list{border-top:1px solid var(--c-line)}
+@media (min-width:1024px){.faq{grid-template-columns:4fr 8fr;gap:var(--s-8)}}
+
+/* Plattrad längst ner */
+.svc-tiles .btn,.svc-end .btn{margin-top:auto;align-self:flex-start}
+.svc-tiles .tile p,.svc-end .tile p{max-width:52ch}
+@media (min-width:768px) and (max-width:1023px){.svc-tiles__cta{grid-column:1 / -1;min-height:0}}
+
+/* Brödsmulor: tryckyta minst 44px */
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs li{display:inline-flex;align-items:center}

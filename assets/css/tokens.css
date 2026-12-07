@@ -1,0 +1,37 @@
+/* MJC Bygg & Fog – designtokens. Inga hårdkodade värden i komponenter. */
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap');
+:root{
+  /* Färg */
+  --c-forest:#183A2E;      /* mörkgrön, huvudfärg för text och mörka ytor */
+  --c-forest-2:#10281F;    /* djupare, sidfot */
+  --c-green:#1E7A52;       /* mellangrön, färgytor och länkar */
+  --c-mint:#C3F0C8;        /* ljusgrön, accent: knappar och klickbart */
+  --c-mint-soft:#E3F7E2;   /* ljus yta */
+  --c-paper:#F4F3EE;       /* sidbakgrund */
+  --c-white:#FFFFFF;
+  --c-line:#D9DCD6;
+  --c-line-dark:rgba(179,245,207,.22);
+  --c-muted:#4E6560;
+  --c-on-dark:#E7F3EC;
+  --c-on-dark-muted:#A9C2B8;
+  /* Typ */
+  --f-sans:'General Sans', 'Helvetica Neue', Arial, sans-serif;
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-base:1.0625rem; --fs-md:1.25rem;
+  --fs-lg:clamp(1.5rem,1.2rem + 1vw,1.875rem);
+  --fs-xl:clamp(1.875rem,1.4rem + 1.8vw,2.75rem);
+  --fs-2xl:clamp(2.375rem,1.6rem + 3.2vw,4.25rem);
+  --lh-tight:1.08; --lh-head:1.18; --lh-body:1.6;
+  --fw-reg:400; --fw-med:500; --fw-semi:600;
+  --ls-head:-.02em; --ls-label:.04em;
+  /* Avstånd */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem;
+  --s-7:3rem; --s-8:4rem; --s-9:6rem; --s-10:8rem;
+  --gutter:clamp(1rem,.5rem + 2.4vw,2.5rem);
+  --container:1360px;
+  --tile-gap:2px;
+  /* Radie: rundat bara på knappar (Castellum-stil), raka ytor */
+  --r-pill:999px; --r-0:0; --r-field:6px;
+  /* Rörelse */
+  --t-fast:150ms ease; --t-enter:500ms cubic-bezier(.2,.7,.2,1);
+  --header-h:76px;
+}
