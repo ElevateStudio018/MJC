@@ -251,3 +251,46 @@
 @media (min-width:768px){.cstep--l .cstep__bubble::before{left:auto;right:-7px}}
 .cstep__bubble{border-radius:22px}
 @media (min-width:768px){.cstep--l .cstep__bubble{border-radius:22px}}
+
+/* ---------- Hero 01: helbild, rubrik nere till vänster ---------- */
+.hero1{position:relative;height:calc(100svh - var(--header-h));min-height:560px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero1__media{position:absolute;inset:0}
+.hero1__media img{width:100%;height:100%;object-fit:cover;object-position:62% 35%}
+.hero1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,40,31,.35) 0,rgba(16,40,31,0) 22%,rgba(16,40,31,0) 38%,rgba(16,40,31,.85) 100%);pointer-events:none}
+.hero1__content{position:relative;z-index:1;width:100%;padding-bottom:clamp(2.5rem,1rem + 4vw,5rem)}
+.hero1__line{display:block;width:clamp(72px,8vw,120px);height:2px;background:var(--c-mint);margin-bottom:var(--s-5)}
+.hero1__title{margin:0;font-size:clamp(2.6rem,1rem + 5.4vw,6.5rem);font-weight:500;letter-spacing:-.035em;line-height:1.02;max-width:15ch;text-wrap:balance}
+.hero1__actions{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-top:clamp(1.5rem,1rem + 1.5vw,2.5rem)}
+.hero1__choices{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.hero1 .choice{color:#fff;border-color:rgba(255,255,255,.85);min-height:50px;font-size:var(--fs-base)}
+.hero1 .choice:hover{background:#fff;color:var(--c-forest)}
+.hero1 .btn{min-height:50px;margin-left:var(--s-1)}
+@media (max-width:479px){.hero1 .btn{margin-left:0}}
+/* inträde */
+.fx-hero1 .hero1__media img{transform:scale(1.08);transition:transform 2.6s var(--ease-out)}
+.fx-hero1 .hero1__content > *{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.fx-hero1 .hero1__title{transition-delay:.12s}.fx-hero1 .hero1__actions{transition-delay:.28s}
+.fx-hero1 .hero1__line{transform:scaleX(0);transform-origin:0 50%}
+.fx-hero1.is-in .hero1__media img{transform:none}
+.fx-hero1.is-in .hero1__content > *{opacity:1;transform:none}
+
+/* ---------- Tjänster: Vad ska göras? ---------- */
+.services2{padding-block:var(--s-9) var(--s-8)}
+.services2__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s-5);margin-bottom:var(--s-6)}
+.services2__title{margin:0;font-size:clamp(2.75rem,1rem + 5vw,6rem);font-weight:500;letter-spacing:-.035em;line-height:1}
+.services2__sub{margin:var(--s-3) 0 0;color:var(--c-green);font-weight:var(--fw-semi);font-size:var(--fs-md)}
+.services2__grid{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.scard{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;background:var(--c-forest)}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(16,40,31,.88));transition:opacity .4s}
+.scard__body{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(1.25rem,.8rem + 1.2vw,2rem);display:flex;flex-direction:column;gap:var(--s-2)}
+.scard__name{display:flex;align-items:center;gap:.4em;font-size:clamp(1.75rem,1rem + 1.8vw,2.5rem);font-weight:500;letter-spacing:-.02em}
+.scard__name svg{width:.6em;height:.6em;transition:transform .25s var(--ease-out)}
+.scard__text{font-size:var(--fs-sm);color:rgba(255,255,255,.85);max-width:34ch;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease-out),opacity .4s}
+.scard:hover img,.scard:focus-visible img{transform:scale(1.05)}
+.scard:hover .scard__name svg,.scard:focus-visible .scard__name svg{transform:translateX(6px)}
+.scard:hover .scard__text,.scard:focus-visible .scard__text{max-height:6em;opacity:1}
+@media (hover:none){.scard__text{max-height:none;opacity:1}}
+@media (max-width:767px){.scard{aspect-ratio:16/11}.scard__text{max-height:none;opacity:1}}
+@media (min-width:768px){.services2__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.scard{aspect-ratio:auto;height:min(64svh,620px)}}

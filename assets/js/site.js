@@ -75,8 +75,8 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
   }
 
   /* 2. Hero: långsam zoom + platta som glider upp */
-  const hero=document.querySelector('.hero');
-  if(hero&&!RM){hero.classList.add('fx-hero');requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('is-in')));}
+  const hero=document.querySelector('.hero1');
+  if(hero&&!RM){hero.classList.add('fx-hero1');requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('is-in')));}
 
   /* 3. Automatiska reveals på rubriker, steg och kort */
   if(!RM){
