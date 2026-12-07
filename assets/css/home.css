@@ -663,3 +663,4 @@
 .qs .qform__submit{margin-top:var(--s-2)}
 .qs__btn{background:var(--c-forest);color:#fff}.qs__btn:hover{background:var(--c-green);color:#fff}
 .qs .qs__form{grid-template-columns:minmax(0,1fr)!important;display:grid}.qs .qs__form > *{grid-column:1/-1}
+.rb__all{margin-left:auto}
