@@ -89,11 +89,20 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
   /* 4. "Så går det till": termometern fylls med scroll, symboler poppar upp */
   document.querySelectorAll('.chat').forEach(ch=>{
     const steps=[...ch.querySelectorAll('.cstep')];
-    if(RM){ch.style.setProperty('--p',1);steps.forEach(s=>s.classList.add('is-on'));return;}
-    const upd=()=>{const r=ch.getBoundingClientRect(), line=innerHeight*.62;
-      const p=Math.min(1,Math.max(0,(line-r.top)/r.height));ch.style.setProperty('--p',p.toFixed(4));
-      steps.forEach(s=>{const d=s.querySelector('.cstep__dot').getBoundingClientRect();if(d.top<line)s.classList.add('is-on');});};
-    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+    if(RM){ch.style.setProperty('--p',1);steps.forEach(s=>{s.style.setProperty('--np',1);s.classList.add('is-on')});return;}
+    let tick=false;
+    const upd=()=>{tick=false;const r=ch.getBoundingClientRect(), line=innerHeight*.6, R=200;
+      ch.style.setProperty('--p',Math.min(1,Math.max(0,(line-r.top)/r.height)).toFixed(4));
+      steps.forEach(s=>{const n=s.querySelector('.cstep__node').getBoundingClientRect(), c=n.top+n.height/2;
+        const np=Math.min(1,Math.max(0,(line-(c-R))/R));s.style.setProperty('--np',np.toFixed(3));s.classList.toggle('is-on',np>=1);});};
+    const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd);}};
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+  });
+  /* Fokus: byt sticky bild efter vilket stycke som är i mitten */
+  document.querySelectorAll('.focus').forEach(f=>{
+    const imgs=[...f.querySelectorAll('.focus__img')];
+    const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)imgs.forEach(i=>i.classList.toggle('is-active',i.dataset.key===e.target.dataset.key));}),{rootMargin:'-45% 0px -45% 0px'});
+    f.querySelectorAll('.focus__item').forEach(i=>o.observe(i));
   });
   document.querySelectorAll('.steps').forEach(s=>{s.classList.add('fx-line');if(RM){s.style.setProperty('--p',1);return;}
     const upd=()=>{const r=s.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));s.style.setProperty('--p',p.toFixed(3));};
@@ -115,14 +124,14 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
   const stepify=f=>{
     if(f.dataset.steps)return;f.dataset.steps='1';
     const q=s=>f.querySelector(s), id=(f.querySelector('input[id]')||{id:'x'}).id.split('-')[0];
-    q('textarea').closest('.field').insertAdjacentHTML('afterend',fileField(id+'-filer'));
     const groups=[
-      ['Vad gäller det?',[q('.qpills'),q('textarea').closest('.field'),q('.qfiles')]],
+      ['Vad gäller det?',[q('.qpills'),q('textarea').closest('.field')]],
       ['Var och hur?',[q('[name=ort]').closest('.field'),q('[name=rot]').closest('label')]],
       ['Hur når vi er?',[q('[name=namn]').closest('.field'),q('[name=telefon]').closest('.field'),q('[name=epost]').closest('.field'),q('[name=samtycke]').closest('label')]]
     ];
-    const prog=document.createElement('ol');prog.className='qsteps qform__full';prog.innerHTML=groups.map((g,i)=>`<li${i?'':' class="is-cur"'}><span>${i+1}</span>${g[0]}</li>`).join('');
-    f.prepend(prog);
+    const prog=document.createElement('ol');prog.className='qsteps qform__full';prog.innerHTML=groups.map((g,i)=>`<li${i?'':' class="is-cur"'}></li>`).join('');prog.setAttribute('aria-hidden','true');
+    const lab=document.createElement('p');lab.className='qsteps__label qform__full';lab.setAttribute('aria-live','polite');lab.textContent='Steg 1 av 3';
+    f.prepend(prog);prog.after(lab);
     const panes=groups.map((g,i)=>{const p=document.createElement('div');p.className='qpane qform__full';p.hidden=i>0;p.innerHTML='<div class="qpane__grid"></div>';
       g[1].forEach(n=>n&&p.firstChild.appendChild(n));return p;});
     const checks=q('.qform__checks');panes.forEach(p=>checks?checks.before(p):prog.after(p));
@@ -133,7 +142,7 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
     sub.prepend(nav);sendBtn.hidden=true;
     let cur=0;
     const go=n=>{panes[cur].hidden=true;cur=n;panes[cur].hidden=false;
-      prog.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('is-cur',i===cur);li.classList.toggle('is-done',i<cur);});
+      lab.textContent=`Steg ${cur+1} av 3`;prog.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('is-cur',i===cur);li.classList.toggle('is-done',i<cur);});
       nav.querySelector('.qnav__back').hidden=cur===0;nav.querySelector('.qnav__next').hidden=cur===panes.length-1;sendBtn.hidden=cur!==panes.length-1;
       panes[cur].classList.remove('is-anim');void panes[cur].offsetWidth;panes[cur].classList.add('is-anim');
       const first=panes[cur].querySelector('input:not([type=hidden]),textarea');first&&first.focus({preventScroll:true});};
@@ -145,10 +154,6 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
     enhanceFiles(f);
   };
   document.querySelectorAll('form.qform').forEach(stepify);
-  /* kontaktsidans formulär: bara filfältet */
-  const kf=document.querySelector('form[data-source="kontakt"]');
-  if(kf&&!kf.querySelector('.qfiles')){kf.querySelector('textarea').closest('.field').insertAdjacentHTML('afterend',fileField('f-filer'));kf.querySelector('.qfiles').classList.add('field--full');enhanceFiles(kf);}
-
   /* 8. ROT-räknare */
   document.querySelectorAll('[data-rot]').forEach(w=>{
     const inp=w.querySelector('input'), n=w.querySelector('[name=pers]'), out=w.querySelector('[data-rot-out]'), net=w.querySelector('[data-rot-net]');

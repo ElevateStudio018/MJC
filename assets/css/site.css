@@ -481,3 +481,9 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
 @media (prefers-reduced-motion:reduce){.menu-panel__main > li,.menu-panel__aside{transition:none;opacity:1;transform:none}}
 /* ---------- /Helskärmsmeny ---------- */
 .site-header__bar{position:relative;z-index:60}
+/* stegformulär v2: tre streck + "Steg 1 av 3" */
+.qsteps{gap:6px;margin:0}
+.qsteps li{height:4px;padding:0;border:0;border-radius:4px;background:currentColor;opacity:.22;font-size:0;transition:opacity .3s}
+.qsteps li.is-cur,.qsteps li.is-done{opacity:1}
+.qsteps li span{display:none}
+.qsteps__label{margin:-4px 0 0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
