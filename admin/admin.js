@@ -256,6 +256,7 @@
           <dt>Tjänst</dt><dd>${esc(serviceLabel(l.service))}</dd>
           <dt>Ort</dt><dd>${esc(l.city||'–')}</dd>
           <dt>ROT-avdrag</dt><dd>${l.rot?'Ja, vill använda ROT':'Nej'}</dd>
+          <dt>Bilder</dt><dd>${l.files&&l.files.length?esc(l.files.join(', '))+' <small>(filnamn – själva filerna sparas först med riktig backend)</small>':'–'}</dd>
           <dt>Källa</dt><dd>${esc(sourceLabel(l.source))}</dd>
           <dt>Inkom</dt><dd>${esc(fmtDateTime(l.created))}</dd>
         </dl>

@@ -14,8 +14,8 @@
   <meta property="og:title" content="Kontakt och offert | MJC Bygg &amp; Fog">
   <meta property="og:description" content="Kontakta MJC Bygg &amp; Fog för bygg, fog och entreprenad. Ring, mejla eller skicka en kostnadsfri offertförfrågan via formuläret.">
   <meta property="og:url" content="https://www.mjcbyggofog.se/kontakt.html">
-  <link rel="stylesheet" href="./assets/css/site.css?v=1796658980">
-  <link rel="stylesheet" href="./assets/css/contact.css?v=1796658980">
+  <link rel="stylesheet" href="./assets/css/site.css?v=1796659863">
+  <link rel="stylesheet" href="./assets/css/contact.css?v=1796659863">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"MJC Bygg & Fog Service","email":"miguel.carlsson@live.se","address":{"@type":"PostalAddress","streetAddress":"Solvändegatan 2D","postalCode":"441 58","addressLocality":"Alingsås","addressCountry":"SE"},"url":"https://www.mjcbyggofog.se/"}</script>
 </head>
 <body>
@@ -92,6 +92,15 @@
           <div class="ph ph--light contact__map" data-todo="karta" role="img" aria-label="Plats för karta">
             <span class="ph__label">Plats för karta</span>
           </div>
+          <div class="rotcalc" data-rot>
+            <h3 class="rotcalc__title">Räkna på ROT-avdraget</h3>
+            <div class="rotcalc__row">
+              <div class="field"><label for="rot-arb">Arbetskostnad (kr)</label><input id="rot-arb" type="text" inputmode="numeric" value="40000" autocomplete="off"></div>
+              <div class="field"><label for="rot-pers">Antal som delar avdraget</label><select id="rot-pers" name="pers"><option value="1">1 person</option><option value="2">2 personer</option></select></div>
+            </div>
+            <dl class="rotcalc__out"><div><dt>Avdrag (30 %)</dt><dd data-rot-out>–</dd></div><div><dt>Ni betalar för arbetet</dt><dd data-rot-net>–</dd></div></dl>
+            <p class="rotcalc__note">Räkneexempel. ROT-avdraget är 30 % av arbetskostnaden, högst 50 000 kr per person och år, och gäller inte material eller resor. Kontrollera vad som gäller för er hos <a href="https://www.skatteverket.se/rotochrut" target="_blank" rel="noopener">Skatteverket</a>.</p>
+          </div>
         </div>
 
         <div class="quote on-dark" id="offert">
@@ -99,6 +108,11 @@
             <span class="eyebrow">Offertförfrågan</span>
             <h2 class="h-2">Berätta om jobbet</h2>
             <p class="muted">Offerten är kostnadsfri. Fält utan markering är obligatoriska.</p>
+            <ul class="trust" aria-label="Om företaget">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Godkänd för F-skatt</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kostnadsfri offert</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Lokalt i Alingsås</li>
+            </ul>
           </div>
           <!-- TODO före lansering: formuläret skickar inte någonstans ännu (data-demo visar bara kvittot).
                Koppla det till en mottagare, t.ex. Formspree (action="https://formspree.io/f/...", method="post")
@@ -237,7 +251,7 @@
     </div>
   </div>
 </footer>
-<script src="./assets/js/leads.js?v=1796658980" defer></script>
-<script src="./assets/js/site.js?v=1796658980" defer></script>
+<script src="./assets/js/leads.js?v=1796659863" defer></script>
+<script src="./assets/js/site.js?v=1796659863" defer></script>
 </body>
 </html>

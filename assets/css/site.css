@@ -315,49 +315,41 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
 @media (max-width:767px){.footer-art__hammer{width:180px;left:-8%;bottom:10%}}
 
 /* ---------- Footer v7: verktyg som fallit med gravitation (matter.js) ---------- */
-.footer-art{inset:auto 0 calc(86px - .97vw) 0;height:34vw;top:auto}
+.footer-art{inset:auto 0 calc(var(--bar-h,86px) - .97vw) 0;height:34vw;top:auto}
 .footer-art .ft{position:absolute;height:auto;max-width:none}
 .site-footer__top,body:has(.quote-band) .site-footer__top{padding-bottom:clamp(230px,24vw,400px)}
-.ft--skiftnyckel{left:-0.07%;bottom:1.33vw;width:12.47vw;transform:translate(-50%,50%) rotate(7.0deg)}
-.ft--spackelspade{left:4.58%;bottom:3.46vw;width:4.73vw;transform:translate(-50%,50%) rotate(-78.7deg)}
-.ft--kofot{left:13.45%;bottom:3.87vw;width:12.90vw;transform:translate(-50%,50%) rotate(31.9deg)}
-.ft--handsag{left:20.67%;bottom:4.08vw;width:14.62vw;transform:translate(-50%,50%) rotate(30.4deg)}
-.ft--matband{left:29.51%;bottom:3.36vw;width:7.74vw;transform:translate(-50%,50%) rotate(157.9deg)}
-.ft--skruvdragare{left:59.00%;bottom:4.21vw;width:11.61vw;transform:translate(-50%,50%) rotate(60.4deg)}
-.ft--murslev{left:37.28%;bottom:4.31vw;width:6.45vw;transform:translate(-50%,50%) rotate(-46.1deg)}
-.ft--tumstock{left:45.60%;bottom:7.64vw;width:13.76vw;transform:translate(-50%,50%) rotate(39.2deg)}
-.ft--tejp{left:48.47%;bottom:12.03vw;width:6.45vw;transform:translate(-50%,50%) rotate(7.4deg)}
-.ft--fogverktyg{left:55.34%;bottom:9.27vw;width:7.31vw;transform:translate(-50%,50%) rotate(-34.2deg)}
-.ft--hammare{left:61.22%;bottom:12.97vw;width:12.90vw;transform:translate(-50%,50%) rotate(67.6deg)}
-.ft--vinkelhake{left:68.98%;bottom:11.71vw;width:8.60vw;transform:translate(-50%,50%) rotate(-13.5deg)}
-.ft--fogpatron{left:74.85%;bottom:14.89vw;width:12.90vw;transform:translate(-50%,50%) rotate(1.9deg)}
+.ft--skiftnyckel{left:-4.55%;bottom:1.33vw;width:12.47vw;transform:translate(-50%,50%) rotate(7.0deg)}
+.ft--spackelspade{left:3.98%;bottom:2.62vw;width:4.73vw;transform:translate(-50%,50%) rotate(-88.0deg)}
+.ft--kofot{left:11.68%;bottom:4.31vw;width:12.90vw;transform:translate(-50%,50%) rotate(37.4deg)}
+.ft--handsag{left:17.35%;bottom:4.93vw;width:14.62vw;transform:translate(-50%,50%) rotate(39.2deg)}
+.ft--matband{left:25.31%;bottom:5.02vw;width:7.74vw;transform:translate(-50%,50%) rotate(67.4deg)}
+.ft--skruvdragare{left:33.70%;bottom:5.84vw;width:11.61vw;transform:translate(-50%,50%) rotate(-24.2deg)}
+.ft--murslev{left:42.29%;bottom:5.10vw;width:6.45vw;transform:translate(-50%,50%) rotate(-34.5deg)}
+.ft--tumstock{left:49.39%;bottom:8.59vw;width:13.76vw;transform:translate(-50%,50%) rotate(60.0deg)}
+.ft--tejp{left:65.41%;bottom:3.38vw;width:6.45vw;transform:translate(-50%,50%) rotate(-35.1deg)}
+.ft--fogverktyg{left:55.88%;bottom:3.07vw;width:7.31vw;transform:translate(-50%,50%) rotate(-48.3deg)}
+.ft--hammare{left:59.89%;bottom:9.32vw;width:12.90vw;transform:translate(-50%,50%) rotate(19.2deg)}
+.ft--vinkelhake{left:69.47%;bottom:11.00vw;width:8.60vw;transform:translate(-50%,50%) rotate(-34.1deg)}
+.ft--fogpatron{left:74.12%;bottom:14.14vw;width:12.90vw;transform:translate(-50%,50%) rotate(-1.0deg)}
 .ft--fogspruta{left:89.00%;bottom:12.00vw;width:34.00vw;transform:translate(-50%,50%) rotate(-30.0deg)}
 @media (max-width:767px){.footer-art{height:60vw;bottom:96px}.footer-art .ft{display:none}.footer-art .ft--m-gun{display:block;left:76%;bottom:20vw;width:86vw;transform:translate(-50%,50%) rotate(-30deg)}.footer-art .ft--m-hammer{display:block;left:22%;bottom:9vw;width:50vw;transform:translate(-50%,50%) rotate(0deg)}.site-footer__top,body:has(.quote-band) .site-footer__top{padding-bottom:54vw}}
+/* ---------- /Footer ---------- */
 
 /* ---------- Logga: korsade verktyg ---------- */
-.logo{gap:10px}
-.logo__mark{width:44px;height:44px;flex:none;color:var(--c-green);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible;--logo-bg:var(--c-paper)}
+.logo{gap:14px}
+.logo__mark{width:58px;height:58px;flex:none;color:var(--c-green);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible;--logo-bg:var(--c-paper)}
 .logo__mark .f{fill:var(--logo-bg)}
 .logo__mark .ko{fill:var(--logo-bg);stroke:var(--logo-bg);stroke-width:6.5}
-.logo__text{font-weight:700;letter-spacing:-.01em;font-size:1.375rem;text-transform:none}
-.logo__text small{text-transform:uppercase;letter-spacing:.22em;font-size:.6rem;font-weight:600;margin-top:4px}
+.logo__text{font-weight:700;letter-spacing:-.01em;font-size:1.75rem;text-transform:none}
+.logo__text small{text-transform:uppercase;letter-spacing:.22em;font-size:.66rem;font-weight:600;margin-top:5px}
 .site-footer__logo{flex-direction:row!important;align-items:center;gap:16px}
 .site-footer__logo .logo__mark{width:64px;height:64px;color:var(--c-mint);stroke-width:2.1;--logo-bg:var(--c-forest-2)}
-.site-footer__logo-text{display:flex;flex-direction:column;line-height:1}
+.site-footer__logo .site-footer__logo-text{display:flex;flex-direction:column;line-height:1;font-size:56px;color:#fff;margin:0;letter-spacing:-.035em;text-transform:none;font-weight:700}
 .site-footer__logo-text span{font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--c-mint);margin-top:8px}
-@media (max-width:480px){.logo__mark{width:34px;height:34px}}
 
-/* ---------- Mer inzoomat på stora skärmar ---------- */
-@media (min-width:1280px){html{font-size:clamp(16px,calc(4px + 1vw),20px)}}
-:root{--container:min(1600px,100%)}
-
-/* ---------- Tjockare navbar + större logga ---------- */
+/* ---------- Tjockare navbar ---------- */
 :root{--header-h:96px}
 .site-header__bar{min-height:var(--header-h)}
-.logo{gap:14px}
-.logo__mark{width:58px;height:58px;stroke-width:2.2}
-.logo__text{font-size:1.75rem}
-.logo__text small{font-size:.66rem;margin-top:5px}
 .site-header .btn{min-height:52px;padding-inline:1.75rem}
 .site-header__call,.menu-btn__icon{width:52px;height:52px}
 @media (max-width:767px){
@@ -367,3 +359,91 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
   .site-header .btn{min-height:46px;padding-inline:1.1rem}
   .site-header__call,.menu-btn__icon{width:46px;height:46px}
 }
+
+/* ---------- Mer inzoomat på stora skärmar ---------- */
+@media (min-width:1280px){html{font-size:clamp(16px,calc(4px + 1vw),20px)}}
+:root{--container:min(1600px,100%)}
+
+/* ---------- Animationer & UX v2 ---------- */
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+/* reveals */
+.fx-up{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease-out) var(--d,0ms),transform .9s var(--ease-out) var(--d,0ms)}
+.fx-up.is-in{opacity:1;transform:none}
+.reveal{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+/* hero */
+.fx-hero .hero__ph img{transform:scale(1.08);transition:transform 2.6s var(--ease-out)}
+.fx-hero .hero__plate,.fx-hero .hero__quick{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-out) .25s,transform 1s var(--ease-out) .25s}
+.fx-hero .hero__quick{transition-delay:.45s}
+.fx-hero.is-in .hero__ph img{transform:scale(1)}
+.fx-hero.is-in .hero__plate,.fx-hero.is-in .hero__quick{opacity:1;transform:none}
+/* loggan ritas */
+.logo__mark.is-drawing > g > :not(.ko){stroke-dasharray:110;stroke-dashoffset:110;animation:logo-draw 1.4s var(--ease-out) forwards}
+.logo__mark.is-drawing > g:last-child > :not(.ko){animation-delay:.35s}
+@keyframes logo-draw{to{stroke-dashoffset:0}}
+/* knappar */
+.btn svg{transition:transform .25s var(--ease-out)}
+.btn:hover svg,.btn:focus-visible svg{transform:translateX(4px)}
+.site-header__call{position:relative}
+.site-header__call::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(195,240,200,.9);animation:call-pulse 2.8s ease-out 1.5s 3}
+@keyframes call-pulse{0%{box-shadow:0 0 0 0 rgba(30,122,82,.45)}70%,100%{box-shadow:0 0 0 14px rgba(30,122,82,0)}}
+/* tjänstebild: lätt zoom vid byte */
+.svc-media__img img{transform:scale(1.06);transition:transform 1.4s var(--ease-out)}
+.svc-media__img.is-active img{transform:scale(1)}
+/* process-linje */
+.steps.fx-line{position:relative}
+.steps.fx-line::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--c-green);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:1}
+/* mobil bottenrad */
+.mbar{display:none}
+@media (max-width:767px){
+  .mbar{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:999px;background:var(--c-forest);box-shadow:0 10px 30px rgba(16,40,31,.28);transform:translateY(140%);transition:transform .45s var(--ease-out)}
+  .mbar.is-shown{transform:none}
+  body.modal-open .mbar,body.menu-open .mbar{transform:translateY(140%)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem}
+  .mbar svg{width:18px;height:18px}
+  .mbar__call{padding:0 20px;color:var(--c-mint);box-shadow:inset 0 0 0 1.5px rgba(195,240,200,.4)}
+  .mbar__quote{background:var(--c-mint);color:var(--c-forest)}
+  .has-mbar .site-footer__bottom{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}.site-header__call::after{animation:none}}
+/* stegformulär */
+.qsteps{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:s}
+.qsteps li{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;opacity:.55;padding-top:10px;border-top:3px solid currentColor;transition:opacity .3s}
+.qsteps li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font-size:.72rem;flex:none}
+.qsteps li.is-cur,.qsteps li.is-done{opacity:1}
+.qsteps li.is-done span{background:var(--c-mint);color:var(--c-forest);box-shadow:none}
+@media (max-width:479px){.qsteps li{font-size:0}.qsteps li span{font-size:.72rem}}
+.qpane__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:var(--s-4,1rem)}
+.qpane__grid > .qpills,.qpane__grid > .qform__full,.qpane__grid > .consent,.qpane__grid > .field:has(textarea){grid-column:1/-1}
+.qpane.is-anim{animation:qpane .5s var(--ease-out)}
+@keyframes qpane{from{opacity:0;transform:translateX(18px)}}
+.qnav{display:flex;gap:10px;flex-wrap:wrap}
+.qform__submit{display:flex;gap:10px;flex-wrap:wrap}
+.qform__submit [hidden]{display:none!important}
+/* filer */
+.qfiles{position:relative}
+.qfiles__input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.qfiles__drop{display:flex!important;align-items:center;gap:12px;padding:18px 20px;border:1.5px dashed currentColor;border-radius:12px;cursor:pointer;opacity:.85;transition:background .2s,opacity .2s;font-weight:500}
+.qfiles__drop svg{width:24px;height:24px;flex:none}
+.qfiles__drop:hover,.qfiles__drop.is-over,.qfiles__input:focus-visible + .qfiles__list{opacity:1;background:rgba(195,240,200,.12)}
+.qfiles__input:focus-visible ~ .qfiles__drop{outline:2px solid currentColor}
+.qfiles__list{list-style:none;margin:8px 0 0;padding:0;font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px}
+.qfiles__list li{padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
+.qfiles__list small{opacity:.7}
+/* förtroende */
+.trust{list-style:none;margin:var(--s-4,1rem) 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:.92rem}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px;color:var(--c-mint)}
+.on-white .trust svg,.on-mint .trust svg{color:var(--c-green)}
+/* ROT-räknare */
+.rotcalc{margin-top:var(--s-6,2rem);padding:var(--s-5,1.5rem);border-radius:16px;background:var(--c-mint);color:var(--c-forest)}
+.rotcalc__title{margin:0 0 var(--s-4,1rem);font-size:1.25rem;letter-spacing:-.01em}
+.rotcalc__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.rotcalc__out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:var(--s-4,1rem) 0}
+.rotcalc__out div{background:rgba(255,255,255,.55);border-radius:12px;padding:12px 14px}
+.rotcalc__out dt{font-size:.8rem;font-weight:600}
+.rotcalc__out dd{margin:2px 0 0;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rotcalc__note{font-size:.8rem;margin:0;opacity:.85}
+@media (prefers-reduced-motion:reduce){.fx-up,.fx-hero *{transition:none!important;opacity:1!important;transform:none!important}}
+/* ---------- /Animationer & UX v2 ---------- */
+.qnav__back{color:inherit!important}.qnav__back:hover{background:rgba(255,255,255,.12)!important}
+.contact__info .rotcalc{grid-column:1/-1;margin:0;border-radius:0;background:#fff;padding:var(--s-6) var(--s-5)}.contact__info .rotcalc__out div{background:var(--c-mint)}@media(min-width:768px){.contact__info{grid-template-rows:auto}}
