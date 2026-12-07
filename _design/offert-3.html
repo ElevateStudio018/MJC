@@ -1,0 +1,222 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MJC – 3 offertformulär</title><link rel="stylesheet" href="../assets/css/tokens.css?v=1796674785"><style>*{box-sizing:border-box}
+body{margin:0;font-family:var(--f-sans);background:var(--c-paper);color:var(--c-forest);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{padding-block:56px 32px}.top h1{font-size:var(--fs-2xl);letter-spacing:-.03em;line-height:var(--lh-tight);margin:0 0 12px;font-weight:var(--fw-semi)}.top p{margin:0;color:var(--c-muted);font-size:var(--fs-md);line-height:1.5;max-width:70ch}
+.meta{display:grid;grid-template-columns:60px minmax(0,320px) 1fr;gap:16px;align-items:baseline;padding-block:56px 20px;border-top:1px solid var(--c-line)}
+.meta em{font-style:normal;font-weight:600;color:var(--c-green);letter-spacing:.06em}.meta h3{margin:0;font-size:var(--fs-lg);letter-spacing:-.02em;font-weight:600}.meta p{margin:0;color:var(--c-muted);line-height:1.5;max-width:65ch}
+@media (max-width:767px){.meta{grid-template-columns:1fr;gap:6px}}
+section h2{font-size:var(--fs-2xl);font-weight:var(--fw-med);letter-spacing:-.03em;line-height:var(--lh-tight);margin:10px 0 0}
+.ey{display:block;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-label);color:var(--c-green)}.on-dark .ey{color:var(--c-mint)}
+:focus-visible{outline:3px solid var(--c-green);outline-offset:3px}.on-dark :focus-visible{outline-color:var(--c-mint)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:var(--r-pill);border:0;background:var(--c-forest);color:#fff;font:inherit;font-weight:600;font-size:var(--fs-sm);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background var(--t-fast),transform var(--t-fast)}
+.btn svg{width:16px;height:16px;transition:transform var(--t-fast)}.btn:hover svg{transform:translateX(4px)}.btn:active{transform:scale(.98)}
+.btn:hover{background:var(--c-green)}
+.btn--mint{background:var(--c-mint);color:var(--c-forest)}.btn--mint:hover{background:#fff}
+.btn--go{background:var(--c-green)}.btn--go:hover{background:var(--c-forest)}
+.btn.is-busy{pointer-events:none;opacity:.8}.btn.is-busy svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--c-green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.err{margin:16px 0 0;padding:12px 16px;background:#FCE8E6;color:#8A1C12;font-size:var(--fs-sm)}
+/* checkbox */
+.rot,.cons{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:var(--fs-sm);line-height:1.45}
+.rot input,.cons input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1.5px currentColor;display:grid;place-items:center;transition:background var(--t-fast)}
+.box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:all var(--t-fast)}
+input:checked + .box{background:var(--c-green);box-shadow:none;color:#fff}input:checked + .box svg{opacity:1;transform:none}
+input:focus-visible + .box{outline:3px solid var(--c-green);outline-offset:2px}
+.cons a{color:inherit}.cons.is-bad .box{box-shadow:inset 0 0 0 2px #C5221F}
+/* svävande etiketter */
+.fld{position:relative;margin-bottom:14px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:var(--fs-base);color:var(--c-forest);background:#fff;border:1.5px solid var(--c-line);border-radius:var(--r-field);padding:26px 16px 10px;transition:border-color var(--t-fast),box-shadow var(--t-fast);resize:vertical}
+.fld textarea{min-height:130px}
+.fld label{position:absolute;left:17px;top:18px;color:var(--c-muted);pointer-events:none;transition:all .18s ease;transform-origin:0 0}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--c-green);box-shadow:0 0 0 4px rgba(30,122,82,.14)}
+.fld input:focus + label,.fld input:not(:placeholder-shown) + label,.fld textarea:focus + label,.fld textarea:not(:placeholder-shown) + label{transform:translateY(-10px) scale(.78);color:var(--c-green);font-weight:600}
+.fld.is-bad input,.fld.is-bad textarea{border-color:#C5221F}
+.cnt{position:absolute;right:12px;bottom:10px;font-size:var(--fs-xs);color:var(--c-muted)}
+/* done */
+.done{padding:48px 0;outline:0;animation:up .5s cubic-bezier(.2,.7,.2,1)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.done__ic{width:64px;height:64px;border-radius:50%;background:var(--c-mint);color:var(--c-forest);display:grid;place-items:center}.done__ic svg{width:30px;height:30px}
+.done h3{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;margin:22px 0 10px}.done p{margin:0 0 20px;max-width:52ch;line-height:1.55;color:var(--c-muted)}
+.done--dark p{color:var(--c-on-dark-muted)}.done--dark .lnk{color:var(--c-mint)}
+/* 1 */
+.o1{background:var(--c-forest);color:#fff;padding-block:var(--s-9)}
+.o1__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:var(--s-6)}
+.o1__call{display:inline-flex;align-items:center;gap:12px;color:var(--c-on-dark-muted);text-decoration:none;font-size:var(--fs-sm)}.o1__call svg{width:40px;height:40px;padding:11px;border-radius:50%;background:var(--c-mint);color:var(--c-forest)}.o1__call b{color:#fff;font-size:var(--fs-md);margin-left:4px}
+.o1__s{font-size:clamp(1.6rem,1rem + 2.6vw,3.25rem);line-height:1.5;letter-spacing:-.02em;font-weight:500;margin:0;max-width:24em}
+.fl,.o1__sel{position:relative;display:inline-block;vertical-align:baseline}
+.fl input,.o1__sel select{font:inherit;color:var(--c-mint);background:transparent;border:0;border-bottom:2px dashed rgba(195,240,200,.45);padding:0 .1em;min-width:4ch;max-width:100%;transition:border-color var(--t-fast),background var(--t-fast);border-radius:0}
+.fl input::placeholder{color:rgba(195,240,200,.4)}
+.fl input:focus,.o1__sel select:focus{outline:0;border-bottom:2px solid var(--c-mint);background:rgba(195,240,200,.07)}
+.fl.is-bad input,.o1__sel.is-bad select{border-bottom-color:#FF8A80}
+.o1__sel select{appearance:none;padding-right:1.1em;cursor:pointer;color:rgba(195,240,200,.4)}.o1__sel.has select{color:var(--c-mint)}
+.o1__sel select option{color:var(--c-forest);font-size:16px}
+.o1__sel::after{content:"";position:absolute;right:.15em;top:50%;width:.32em;height:.32em;border:2px solid var(--c-mint);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.o1__bot{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--c-line-dark)}
+.o1__bot .cons{max-width:46ch;color:var(--c-on-dark-muted)}.o1__bot .btn{margin-left:auto}
+.o1 input:checked + .box{background:var(--c-mint);color:var(--c-forest)}
+@media (max-width:767px){.o1__bot .btn{margin-left:0;width:100%;justify-content:center}}
+/* 2 */
+.o2{padding-block:var(--s-9);background:var(--c-mint-soft)}
+.o2__shell{background:#fff;position:relative;padding:clamp(1.5rem,1rem + 3vw,4rem);min-height:640px;overflow:hidden}
+.o2__bar{position:absolute;inset:0 0 auto 0;height:5px;background:var(--c-line)}.o2__bar i{display:block;height:100%;width:12.5%;background:var(--c-green);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.o2__hd{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.o2__back{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-weight:600;color:var(--c-forest);cursor:pointer;padding:8px 0}.o2__back svg{width:16px;height:16px}
+.o2__form{position:relative}
+.o2__step{border:0;margin:0;padding:0;min-width:0;display:none}
+.o2__step.is-on{display:block;animation:in .45s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.o2__step legend{padding:0;margin-bottom:28px}.o2__step h2{margin:6px 0 0;max-width:20ch}
+.o2__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.o2__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.o2__opt input{position:absolute;opacity:0}
+.o2__card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--c-paper);cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 0 var(--c-green);transition:box-shadow var(--t-fast),transform var(--t-fast)}
+.o2__card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.o2__opt:last-child .o2__card{background:var(--c-mint)}.o2__opt:last-child .o2__lbl{margin-top:auto}
+.o2__opt:hover img{transform:scale(1.05)}.o2__opt:hover .o2__card{transform:translateY(-3px)}
+.o2__lbl{padding:18px 18px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.o2__lbl b{font-size:var(--fs-md);font-weight:600}.o2__lbl small{grid-column:2;color:var(--c-muted);font-size:var(--fs-sm)}
+kbd{grid-row:span 2;font:inherit;font-size:var(--fs-xs);font-weight:600;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--c-line);background:#fff}
+.o2__ck{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--c-green);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.o2__ck svg{width:16px;height:16px}
+.o2__opt input:checked + .o2__card{box-shadow:inset 0 0 0 3px var(--c-green)}.o2__opt input:checked + .o2__card .o2__ck{transform:scale(1)}
+.o2__opt input:focus-visible + .o2__card{outline:3px solid var(--c-green);outline-offset:3px}
+.o2__tip,.o2__kb{color:var(--c-muted);font-size:var(--fs-sm);margin:18px 0 0}.o2__kb{margin-left:14px}
+@media (hover:none){.o2__tip,.o2__kb,kbd{display:none}.o2__lbl small{grid-column:1/-1}}
+.o2__step .fld{max-width:760px}
+.o2__ex,.o2__quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 28px}.o2__ex span{color:var(--c-muted);font-size:var(--fs-sm);margin-right:4px}
+.o2__ex button,.o2__quick button{height:38px;padding:0 16px;border-radius:var(--r-pill);border:0;background:var(--c-paper);font:inherit;font-size:var(--fs-sm);color:var(--c-forest);cursor:pointer;transition:background var(--t-fast)}
+.o2__ex button:hover,.o2__quick button:hover{background:var(--c-mint)}.o2__quick .is-on{background:var(--c-forest);color:#fff}
+.o2__row{max-width:420px}.o2__row--3{max-width:none;display:grid;gap:0 12px}@media (min-width:900px){.o2__row--3{grid-template-columns:repeat(3,1fr)}}
+.o2__step .rot{margin-bottom:28px}
+.o2__sum{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:var(--c-paper);padding:18px 20px;margin:6px 0 20px}
+.o2__sum dl{margin:0;display:grid;gap:6px}.o2__sum dl div{display:grid;grid-template-columns:110px 1fr;gap:12px}.o2__sum dt{color:var(--c-muted);font-size:var(--fs-sm)}.o2__sum dd{margin:0}
+.o2__step .cons{margin-bottom:24px}
+.o2__alt{margin:20px 0 0;color:var(--c-muted)}.o2__alt a{color:var(--c-forest);font-weight:600}
+/* 3 */
+.o3{background:var(--c-paper)}
+.o3__grid{display:grid}@media (min-width:1024px){.o3__grid{grid-template-columns:5fr 7fr;min-height:860px}}
+.o3__img{position:relative;color:#fff;min-height:560px}
+.o3__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.o3__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,40,31,.25),rgba(16,40,31,.92) 70%)}
+.o3__ov{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,1rem + 3vw,3.5rem)}
+.o3__how{list-style:none;margin:28px 0;padding:0;display:grid;gap:12px}
+.o3__how li{display:flex;align-items:center;gap:14px}.o3__how b{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(195,240,200,.16);color:var(--c-mint);display:grid;place-items:center;font-size:var(--fs-sm)}
+.o3__tel{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;color:#fff;text-decoration:none;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.2rem);font-weight:600;letter-spacing:-.02em;padding-top:22px;border-top:1px solid var(--c-line-dark)}
+.o3__tel svg{width:24px;height:24px;color:var(--c-mint)}.o3__tel:hover{color:var(--c-mint)}
+.o3__form{background:#fff;padding:clamp(1.5rem,1rem + 3vw,4rem)}
+.o3__chips{border:0;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.o3__chips legend{font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:12px}
+.o3__chips input{position:absolute;opacity:0}
+.o3__chips span{display:flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px var(--c-line);font-weight:500;cursor:pointer;transition:all var(--t-fast)}
+.o3__chips span:hover{box-shadow:inset 0 0 0 1.5px var(--c-forest)}
+.o3__chips input:checked + span{background:var(--c-forest);color:#fff;box-shadow:none}
+.o3__chips input:checked + span::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23C3F0C8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.o3__chips input:focus-visible + span{outline:3px solid var(--c-green);outline-offset:3px}
+.o3__chips.is-bad span{box-shadow:inset 0 0 0 1.5px #C5221F}
+.o3__drop{position:relative;margin-bottom:14px}
+.o3__drop input{position:absolute;opacity:0;width:1px;height:1px}
+.o3__drop label{display:flex;align-items:center;gap:16px;padding:18px;border:1.5px dashed var(--c-line);border-radius:var(--r-field);cursor:pointer;transition:all var(--t-fast)}
+.o3__drop label svg{width:40px;height:40px;padding:8px;background:var(--c-mint-soft);color:var(--c-green);border-radius:50%;flex:none}
+.o3__drop small{display:block;color:var(--c-muted);font-size:var(--fs-sm);margin-top:2px}
+.o3__drop label:hover,.o3__drop.is-over label{border-color:var(--c-green);background:var(--c-mint-soft)}
+.o3__drop input:focus-visible + label{outline:3px solid var(--c-green);outline-offset:3px}
+.o3__thumbs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.o3__thumbs:empty{display:none}
+.o3__thumbs li{position:relative;width:72px;height:72px}.o3__thumbs img{width:100%;height:100%;object-fit:cover}
+.o3__thumbs button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--c-forest);color:#fff;cursor:pointer;line-height:1}
+.o3__2{display:grid;gap:0 12px}@media (min-width:640px){.o3__2{grid-template-columns:1fr 1fr}}
+.o3__form .rot,.o3__form .cons{margin:6px 0 14px}
+.o3__send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.o3__left{font-size:var(--fs-sm);color:var(--c-muted)}.o3__left.is-ok{color:var(--c-green);font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:600px){.o2__shell{min-height:0}.o2 kbd,.o2__tip,.o2__kb{display:none}.o2__lbl{grid-template-columns:1fr;padding:14px 14px 16px}.o2__lbl b{font-size:var(--fs-base)}.o2__lbl small{grid-column:1;font-size:var(--fs-xs)}.o2__sum dl div{grid-template-columns:1fr;gap:0}}
+</style></head><body>
+<header class="top wrap"><h1>MJC – 3 förslag på offertformulär</h1><p>Alla tre går att fylla i och testa. Ingenting skickas härifrån, du ser bara tack-rutan. Det som skickas är samma i alla tre: typ av jobb, beskrivning, ort, ROT, namn, telefon och e-post.</p></header>
+<div class="meta wrap"><em>01</em><h3>En mening att fylla i</h3><p>Formuläret är en mening: Hej, jag heter … och behöver hjälp med … Fälten är luckor i texten. Kort, personligt och skiljer sig från alla andra hantverkarsidor. Allt på en skärm.</p></div><section class="o1 on-dark" aria-labelledby="o1-t"><div class="wrap o1__in">
+<div class="o1__top"><span class="ey">Offertförfrågan</span><h2 id="o1-t" class="sr">Berätta vad som ska göras</h2>
+<a class="o1__call" href="tel:+46722003619"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><span>Hellre ringa? <b>072-200 36 19</b></span></a></div>
+<form class="o1__form js-form" novalidate>
+<p class="o1__s">Hej, jag heter <span class="fl" data-ph="ditt namn"><input name="namn" required autocomplete="name" aria-label="Namn" placeholder="ditt namn"></span> och behöver hjälp med
+<span class="o1__sel"><select name="typ" required aria-label="Typ av jobb"><option value="">välj jobb</option><option>bygg</option><option>fog</option><option>entreprenad</option><option>något annat</option></select></span>
+i <span class="fl" data-ph="ort"><input name="ort" autocomplete="address-level2" aria-label="Ort" placeholder="ort"></span>.
+Det gäller <span class="fl fl--w" data-ph="kort om jobbet"><input name="beskrivning" required aria-label="Kort om jobbet" placeholder="kort om jobbet"></span>.
+Nå mig på <span class="fl" data-ph="telefon"><input name="telefon" type="tel" required autocomplete="tel" inputmode="tel" aria-label="Telefon" placeholder="telefon"></span>
+eller <span class="fl" data-ph="e-post"><input name="epost" type="email" autocomplete="email" aria-label="E-post" placeholder="e-post"></span>.</p>
+<div class="o1__bot"><label class="rot"><input type="checkbox" name="rot"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Jag vill använda ROT-avdrag</span></label><label class="cons"><input type="checkbox" name="consent" required><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Jag godkänner att MJC Bygg &amp; Fog behandlar mina uppgifter enligt <a href="../integritetspolicy.html">integritetspolicyn</a>.</span></label>
+<button class="btn btn--mint" type="submit">Skicka förfrågan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<p class="err" role="alert" hidden></p></form><div class="done done--dark" hidden tabindex="-1"><span class="done__ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Tack, <span data-name>vi har fått din förfrågan</span></h3><p>Miguel går igenom det du skrivit och hör av sig för att boka ett besök eller ge ett prisförslag. Offerten är kostnadsfri.</p><button type="button" class="lnk" data-reset>Skicka en till förfrågan</button></div></div></section><div class="meta wrap"><em>02</em><h3>En fråga i taget</h3><p>Fyra korta frågor med stora val och bilder. Klickar man på ett val går den vidare själv. Exempeltexter att börja från, snabbval för ort och en sammanfattning innan man skickar. Fungerar med tangentbordet.</p></div><section class="o2" aria-labelledby="o2-t"><div class="wrap">
+<div class="o2__shell"><div class="o2__bar" aria-hidden="true"><i></i></div>
+<div class="o2__hd"><span class="ey"><span data-stepn>Fråga 1</span> av 4</span><button type="button" class="o2__back" data-back hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Tillbaka</button></div>
+<form class="o2__form js-form" novalidate>
+<fieldset class="o2__step is-on" data-step="1"><legend><h2 id="o2-t">Vad behöver du hjälp med?</h2></legend><div class="o2__grid">
+<label class="o2__opt"><input type="radio" name="typ" value="Bygg" required><span class="o2__card"><img src=https://images.pexels.com/photos/1249611/pexels-photo-1249611.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 alt=""><span class="o2__lbl"><kbd>1</kbd><b>Bygg</b><small>Renovering, tillbyggnad, altan</small></span><span class="o2__ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label><label class="o2__opt"><input type="radio" name="typ" value="Fog" required><span class="o2__card"><img src=https://images.pexels.com/photos/5691622/pexels-photo-5691622.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 alt=""><span class="o2__lbl"><kbd>2</kbd><b>Fog</b><small>Badrum, fasad, fönster</small></span><span class="o2__ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label><label class="o2__opt"><input type="radio" name="typ" value="Entreprenad" required><span class="o2__card"><img src=https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 alt=""><span class="o2__lbl"><kbd>3</kbd><b>Entreprenad</b><small>Hela projektet samordnat</small></span><span class="o2__ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label><label class="o2__opt"><input type="radio" name="typ" value="Annat" required><span class="o2__card"><span class="o2__lbl"><kbd>4</kbd><b>Annat</b><small>Något annat, berätta mer</small></span><span class="o2__ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label></div>
+<p class="o2__tip">Tryck 1–4 på tangentbordet för att välja.</p></fieldset>
+<fieldset class="o2__step" data-step="2"><legend><h2>Berätta kort om jobbet</h2></legend>
+<div class="fld"><textarea name="beskrivning" id="o2-b" rows="5" required placeholder=" "></textarea><label for="o2-b">Vad ska göras, ungefär hur stort och när?</label></div>
+<div class="o2__ex" aria-label="Exempel att börja från"><span>Exempel:</span><button type="button" data-ex="Byta fogar i duschen, ca 4 kvm.">Byta fogar i duschen</button><button type="button" data-ex="Bygga altan, ca 20 kvm, gärna i vår.">Bygga altan</button><button type="button" data-ex="Renovera badrum, ca 5 kvm.">Renovera badrum</button></div>
+<button class="btn" type="button" data-next>Nästa <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="o2__kb">eller tryck Enter</span></fieldset>
+<fieldset class="o2__step" data-step="3"><legend><h2>Var ligger jobbet?</h2></legend>
+<div class="o2__row"><div class="fld"><input name="ort" id="o2-o" placeholder=" " autocomplete="address-level2"><label for="o2-o">Ort</label></div></div>
+<div class="o2__quick"><button type="button" data-ort>Alingsås</button><button type="button" data-ort>Lerum</button><button type="button" data-ort>Vårgårda</button><button type="button" data-ort>Floda</button><button type="button" data-ort>Sollebrunn</button></div>
+<label class="rot"><input type="checkbox" name="rot"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Privatperson, vill använda ROT-avdrag</span></label>
+<button class="btn" type="button" data-next>Nästa <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></fieldset>
+<fieldset class="o2__step" data-step="4"><legend><h2>Hur når vi dig?</h2></legend>
+<div class="o2__row o2__row--3"><div class="fld"><input name="namn" id="o2-n" required placeholder=" " autocomplete="name"><label for="o2-n">Namn</label></div><div class="fld"><input name="telefon" id="o2-t2" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel"><label for="o2-t2">Telefon</label></div><div class="fld"><input name="epost" id="o2-e" type="email" placeholder=" " autocomplete="email"><label for="o2-e">E-post (valfritt)</label></div></div>
+<div class="o2__sum" aria-live="polite"></div><label class="cons"><input type="checkbox" name="consent" required><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Jag godkänner att MJC Bygg &amp; Fog behandlar mina uppgifter enligt <a href="../integritetspolicy.html">integritetspolicyn</a>.</span></label>
+<button class="btn btn--go" type="submit">Skicka förfrågan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></fieldset>
+<p class="err" role="alert" hidden></p></form><div class="done " hidden tabindex="-1"><span class="done__ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Tack, <span data-name>vi har fått din förfrågan</span></h3><p>Miguel går igenom det du skrivit och hör av sig för att boka ett besök eller ge ett prisförslag. Offerten är kostnadsfri.</p><button type="button" class="lnk" data-reset>Skicka en till förfrågan</button></div></div>
+<p class="o2__alt">Hellre prata direkt? Ring <a href="tel:+46722003619">072-200 36 19</a> eller mejla <a href="mailto:miguel.carlsson@live.se">miguel.carlsson@live.se</a>.</p></div></section><div class="meta wrap"><em>03</em><h3>Allt på en sida, med bild</h3><p>Bild med de tre stegen och telefonnumret till vänster, alla fält synliga till höger. Möjlighet att bifoga bilder på jobbet. Visar vad som saknas innan man kan skicka.</p></div><section class="o3" aria-labelledby="o3-t"><div class="o3__grid">
+<div class="o3__img on-dark"><img src="https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" alt=""><div class="o3__ov"><span class="ey">Offertförfrågan</span><h2 id="o3-t">Berätta vad som ska göras</h2>
+<ol class="o3__how"><li><b>1</b><span>Du skickar en kort förfrågan</span></li><li><b>2</b><span>Miguel ringer upp och bokar ett besök</span></li><li><b>3</b><span>Du får en skriftlig offert, kostnadsfritt</span></li></ol>
+<a class="o3__tel" href="tel:+46722003619"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>072-200 36 19</a></div></div>
+<div class="o3__form"><form class="js-form" novalidate>
+<fieldset class="o3__chips"><legend>Vad gäller det?</legend>
+<label><input type="radio" name="typ" value="Bygg" required><span>Bygg</span></label><label><input type="radio" name="typ" value="Fog"><span>Fog</span></label><label><input type="radio" name="typ" value="Entreprenad"><span>Entreprenad</span></label><label><input type="radio" name="typ" value="Annat"><span>Annat</span></label></fieldset>
+<div class="fld"><textarea name="beskrivning" id="o3-b" rows="4" required placeholder=" " maxlength="600"></textarea><label for="o3-b">Beskriv jobbet</label><span class="cnt"><span data-cnt>0</span> / 600</span></div>
+<div class="o3__drop"><input type="file" id="o3-f" name="bilder" accept="image/*" multiple><label for="o3-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l4.5-4.5 3 3L16 10l4 4M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span><b>Bifoga bilder</b> (valfritt)<small>Dra hit eller klicka. Bilder gör offerten säkrare.</small></span></label><ul class="o3__thumbs"></ul></div>
+<div class="o3__2"><div class="fld"><input name="namn" id="o3-n" required placeholder=" " autocomplete="name"><label for="o3-n">Namn</label></div><div class="fld"><input name="ort" id="o3-o" placeholder=" " autocomplete="address-level2"><label for="o3-o">Ort (valfritt)</label></div>
+<div class="fld"><input name="telefon" id="o3-t" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel"><label for="o3-t">Telefon</label></div><div class="fld"><input name="epost" id="o3-e" type="email" placeholder=" " autocomplete="email"><label for="o3-e">E-post (valfritt)</label></div></div>
+<label class="rot"><input type="checkbox" name="rot"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Privatperson, vill använda ROT-avdrag</span></label><label class="cons"><input type="checkbox" name="consent" required><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Jag godkänner att MJC Bygg &amp; Fog behandlar mina uppgifter enligt <a href="../integritetspolicy.html">integritetspolicyn</a>.</span></label>
+<div class="o3__send"><button class="btn btn--go" type="submit">Skicka förfrågan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="o3__left" aria-live="polite"></span></div>
+<p class="err" role="alert" hidden></p></form><div class="done " hidden tabindex="-1"><span class="done__ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Tack, <span data-name>vi har fått din förfrågan</span></h3><p>Miguel går igenom det du skrivit och hör av sig för att boka ett besök eller ge ett prisförslag. Offerten är kostnadsfri.</p><button type="button" class="lnk" data-reset>Skicka en till förfrågan</button></div></div></div></section><script>(()=>{
+const NAMES={typ:'typ av jobb',beskrivning:'beskrivning',namn:'namn',telefon:'telefon',consent:'godkännande',epost:'e-post'};
+const bad=(f)=>{const out=[];f.querySelectorAll('[required]').forEach(el=>{let ok;if(el.type==='radio'){ok=!!f.querySelector(`[name="${el.name}"]:checked`)}else if(el.type==='checkbox'){ok=el.checked}else ok=el.value.trim()!=='';if(el.type==='tel'&&ok)ok=el.value.replace(/\D/g,'').length>=7;if(!ok&&!out.find(o=>o.name===el.name))out.push(el)});
+  f.querySelectorAll('[type=email]').forEach(el=>{if(el.value&&!/^\S+@\S+\.\S+$/.test(el.value))out.push(el)});return out};
+const mark=(f,list)=>{f.querySelectorAll('.is-bad').forEach(x=>x.classList.remove('is-bad'));list.forEach(el=>{(el.closest('.fld,.fl,.o1__sel,.cons,fieldset')||el).classList.add('is-bad');el.setAttribute('aria-invalid','true')})};
+document.querySelectorAll('.js-form').forEach(f=>{
+  const sec=f.closest('section'),done=sec.querySelector('.done'),err=f.querySelector('.err');
+  f.addEventListener('input',e=>{if(!err.hidden&&!bad(f).length)err.hidden=true;const w=e.target.closest('.is-bad');if(w){w.classList.remove('is-bad');e.target.removeAttribute('aria-invalid')}});
+  f.addEventListener('change',e=>{const w=e.target.closest('.is-bad');if(w)w.classList.remove('is-bad')});
+  f.addEventListener('submit',e=>{e.preventDefault();const b=bad(f);mark(f,b);
+    if(b.length){err.hidden=false;err.textContent='Fyll i '+[...new Set(b.map(x=>NAMES[x.name]||x.name))].join(', ')+'.';const s=b[0].closest('.o2__step');if(s&&!s.classList.contains('is-on'))f.dispatchEvent(new CustomEvent('goto',{detail:+s.dataset.step}));b[0].focus();return}
+    err.hidden=true;const btn=f.querySelector('[type=submit]');btn.classList.add('is-busy');btn.disabled=true;
+    setTimeout(()=>{btn.classList.remove('is-busy');btn.disabled=false;const n=(f.namn&&f.namn.value.trim().split(' ')[0])||'';done.querySelector('[data-name]').textContent=n?n+', vi har fått din förfrågan':'vi har fått din förfrågan';
+      f.hidden=true;sec.querySelectorAll('.o2__bar,.o2__hd').forEach(x=>x.hidden=true);done.hidden=false;done.focus()},700)});
+  done.querySelector('[data-reset]').addEventListener('click',()=>{f.reset();f.hidden=false;done.hidden=true;sec.querySelectorAll('.o2__bar,.o2__hd').forEach(x=>x.hidden=false);f.dispatchEvent(new CustomEvent('goto',{detail:1}));f.querySelectorAll('input,select').forEach(i=>i.dispatchEvent(new Event('input',{bubbles:true})));f.querySelector('.o3__thumbs')&&(f.querySelector('.o3__thumbs').innerHTML='')});
+});
+// 1: fält växer med texten
+document.querySelectorAll('.o1 .fl input').forEach(i=>{const fit=()=>{i.style.width=Math.max(i.value.length,i.placeholder.length)*.92+.6+'ch'};i.addEventListener('input',fit);fit()});
+document.querySelectorAll('.o1__sel select').forEach(s=>{const fit=()=>{s.parentNode.classList.toggle('has',!!s.value);s.style.width=s.options[s.selectedIndex].text.length*.92+1.8+'ch'};s.addEventListener('change',fit);fit()});
+// 2: en fråga i taget
+document.querySelectorAll('.o2').forEach(sec=>{const f=sec.querySelector('form'),steps=[...f.querySelectorAll('.o2__step')],bar=sec.querySelector('.o2__bar i'),lab=sec.querySelector('[data-stepn]'),back=sec.querySelector('[data-back]');let cur=1;
+  const sum=()=>{const d=new FormData(f);sec.querySelector('.o2__sum').innerHTML=`<dl><div><dt>Jobb</dt><dd>${d.get('typ')||'–'}</dd></div><div><dt>Beskrivning</dt><dd>${(d.get('beskrivning')||'–').replace(/</g,'&lt;')}</dd></div><div><dt>Ort</dt><dd>${(d.get('ort')||'–').replace(/</g,'&lt;')}${d.get('rot')?', ROT-avdrag':''}</dd></div></dl><button type="button" class="lnk" data-edit>Ändra</button>`};
+  const go=(n,focus=true)=>{cur=Math.max(1,Math.min(4,n));steps.forEach(s=>{const on=+s.dataset.step===cur;s.classList.toggle('is-on',on);s.toggleAttribute('inert',!on)});bar.style.width=(cur-1)/4*100+(100/8)+'%';lab.textContent='Fråga '+cur;back.hidden=cur===1;if(cur===4)sum();
+    if(focus){const s=steps[cur-1];const t=s.querySelector('textarea,input:not([type=radio]):not([type=checkbox])')||s.querySelector('input');setTimeout(()=>t&&t.focus({preventScroll:true}),350)}};
+  f.addEventListener('goto',e=>go(e.detail));
+  const need=()=>{if(cur===2){const t=f.beskrivning;if(!t.value.trim()){mark(f,[t]);t.focus();return false}}return true};
+  f.addEventListener('change',e=>{if(e.target.name==='typ'){setTimeout(()=>go(2),280)}});
+  f.addEventListener('click',e=>{if(e.target.closest('[data-next]')&&need())go(cur+1);const ex=e.target.closest('[data-ex]');if(ex){f.beskrivning.value=ex.dataset.ex;f.beskrivning.focus();f.beskrivning.dispatchEvent(new Event('input',{bubbles:true}))}
+    const o=e.target.closest('[data-ort]');if(o){f.ort.value=o.textContent;sec.querySelectorAll('[data-ort]').forEach(x=>x.classList.toggle('is-on',x===o))}if(e.target.closest('[data-edit]'))go(2)});
+  back.addEventListener('click',()=>go(cur-1));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&cur<4&&e.target.tagName!=='BUTTON'){e.preventDefault();if(need())go(cur+1)}});
+  sec.addEventListener('keydown',e=>{if(cur===1&&/^[1-4]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)||cur===1&&/^[1-4]$/.test(e.key)&&e.target.type==='radio'){const r=f.querySelectorAll('[name=typ]')[+e.key-1];r.checked=true;r.focus();r.dispatchEvent(new Event('change',{bubbles:true}))}});
+  go(1,false)});
+// 3: räknare, bilder, vad som saknas
+document.querySelectorAll('.o3').forEach(sec=>{const f=sec.querySelector('form'),c=sec.querySelector('[data-cnt]'),left=sec.querySelector('.o3__left'),file=f.querySelector('[type=file]'),th=f.querySelector('.o3__thumbs'),drop=f.querySelector('.o3__drop');
+  const upd=()=>{c.textContent=f.beskrivning.value.length;const b=bad(f);left.textContent=b.length?'Kvar: '+[...new Set(b.map(x=>NAMES[x.name]))].join(', '):'Allt klart att skicka';left.classList.toggle('is-ok',!b.length)};
+  f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
+  let files=[];const draw=()=>{th.innerHTML='';files.forEach((fl,i)=>{const li=document.createElement('li');li.innerHTML=`<img src="${URL.createObjectURL(fl)}" alt=""><button type="button" aria-label="Ta bort ${fl.name.replace(/"/g,'')}">×</button>`;li.querySelector('button').onclick=()=>{files.splice(i,1);draw()};th.appendChild(li)})};
+  file.addEventListener('change',()=>{files=files.concat([...file.files].filter(x=>x.type.startsWith('image/'))).slice(0,8);draw()});
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('is-over')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('is-over')}));
+  drop.addEventListener('drop',e=>{files=files.concat([...e.dataTransfer.files].filter(x=>x.type.startsWith('image/'))).slice(0,8);draw()})});
+})();
+</script></body></html>
