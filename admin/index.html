@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Admin | MJC Bygg &amp; Fog</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=1796663132">
-  <link rel="stylesheet" href="../admin/admin.css?v=1796663132">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=1796664199">
+  <link rel="stylesheet" href="../admin/admin.css?v=1796664199">
 </head>
 <body>
 <!--
@@ -45,6 +45,7 @@
       <a class="nav__link" href="#oversikt" data-view="oversikt">Översikt</a>
       <a class="nav__link" href="#forfragningar" data-view="forfragningar">Förfrågningar <span class="nav__badge" id="nav-new" hidden></span></a>
       <a class="nav__link" href="#projekt" data-view="projekt">Projekt</a>
+      <a class="nav__link" href="#redigera" data-view="redigera">Redigera sidan</a>
       <a class="nav__link" href="#installningar" data-view="installningar">Inställningar</a>
     </nav>
     <div class="sidebar__foot">
@@ -116,6 +117,49 @@
       </header>
       <p class="view__intro">Projekt som markeras som publicerade kan visas på projektsidan när den kopplas till samma datalager (MJCProjects).</p>
       <div id="project-list"></div>
+    </section>
+
+    <!-- Redigera sidan -->
+    <section class="view" id="view-redigera" data-view-panel="redigera" aria-labelledby="h-edit" hidden>
+      <header class="view__head"><h1 id="h-edit">Redigera sidan</h1></header>
+      <div class="panel-grid">
+        <section class="card card--wide" aria-labelledby="h-pages">
+          <h2 id="h-pages">Välj sida</h2>
+          <p>Sidan öppnas i en ny flik. Klicka på en text och skriv direkt i den. Klicka på en bild för att byta den mot en bildadress. Ändringarna sparas som utkast i den här webbläsaren tills du trycker Publicera.</p>
+          <ul class="edpages" id="ed-pages"></ul>
+        </section>
+        <section class="card" aria-labelledby="h-glob">
+          <h2 id="h-glob">Kontaktuppgifter</h2>
+          <p>Ändras på alla sidor samtidigt.</p>
+          <form id="ed-global" class="edform">
+            <label>Telefon<input name="telefon" inputmode="tel" placeholder="072-200 36 19"></label>
+            <label>E-post<input name="epost" type="email" placeholder="namn@exempel.se"></label>
+            <button class="btn btn--ghost btn--sm" type="submit">Spara i utkastet</button>
+            <p class="hint" id="ed-global-msg" hidden>Sparat i utkastet.</p>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="h-draft">
+          <h2 id="h-draft">Utkast</h2>
+          <p id="ed-status">Inga ändringar.</p>
+          <div class="btn-row">
+            <button class="btn btn--sm" type="button" id="ed-publish">Publicera</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="ed-download">Ladda ner content.json</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="ed-discard">Släng utkast</button>
+          </div>
+          <p class="hint" id="ed-pubmsg" hidden></p>
+        </section>
+        <section class="card card--wide" aria-labelledby="h-gh">
+          <h2 id="h-gh">Publicering via GitHub</h2>
+          <p>Publicera sparar ändringarna i filen content.json i sajtens GitHub-repo. Sidan uppdateras för alla besökare inom ett par minuter. Det kräver en GitHub-token som bara har rätt att läsa och skriva innehåll i just det repot (fine-grained token, behörighet Contents: Read and write).</p>
+          <form id="ed-gh" class="edform edform--row">
+            <label>Repo<input name="repo" placeholder="ElevateStudio018/MJC" autocomplete="off"></label>
+            <label>Gren<input name="branch" placeholder="main" autocomplete="off"></label>
+            <label>Token<input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+            <button class="btn btn--ghost btn--sm" type="submit">Spara</button>
+          </form>
+          <p class="hint" id="ed-gh-msg">Token sparas bara i den här webbläsaren. Använd den inte på en delad dator.</p>
+        </section>
+      </div>
     </section>
 
     <!-- Inställningar -->
@@ -247,8 +291,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="../assets/js/leads.js?v=1796663132"></script>
-<script src="../assets/js/projects-store.js?v=1796663132"></script>
-<script src="../admin/admin.js?v=1796663132"></script>
+<script src="../assets/js/leads.js?v=1796664199"></script>
+<script src="../assets/js/projects-store.js?v=1796664199"></script>
+<script src="../assets/js/content.js?v=1796664199"></script>
+<script src="../admin/admin.js?v=1796664199"></script>
 </body>
 </html>

@@ -168,8 +168,8 @@ document.querySelectorAll('.reviews').forEach(r=>{const t=r.querySelector('.revi
 
 /* Intro: orden fylls i vid scroll */
 (()=>{const t=document.querySelector('[data-words]');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const ws=[...t.querySelectorAll('.w')];t.classList.add('is-js');let tk=false;
-  const upd=()=>{tk=false;const r=t.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*ws.length*1.1);ws.forEach((w,i)=>w.classList.toggle('is-lit',i<n));};
+  t.classList.add('is-js');let tk=false;
+  const upd=()=>{tk=false;const ws=[...t.querySelectorAll('.w')];const r=t.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*ws.length*1.1);ws.forEach((w,i)=>w.classList.toggle('is-lit',i<n));};
   addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 /* Fokus: flikar */
 document.querySelectorAll('.focus2').forEach(sec=>{const tabs=[...sec.querySelectorAll('.ftab')];

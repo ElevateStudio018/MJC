@@ -49,20 +49,20 @@
   });
 
   /* ---------- Inloggning (DEMO) ---------- */
-  const isAuthed=()=>sessionStorage.getItem(SESSION_KEY)==='1';
+  const isAuthed=()=>{const a=sessionStorage.getItem(SESSION_KEY)==='1';if(a)localStorage.setItem('mjc_edit_ok',String(Date.now()));return a;};
   const showApp=()=>{$('#login').hidden=true;$('#app').hidden=false;route();};
   const showLogin=()=>{$('#app').hidden=true;$('#login').hidden=false;$('#login-pw').focus();};
   $('#login-form').addEventListener('submit',e=>{
     e.preventDefault();
     const pw=$('#login-pw');
-    if(pw.value===DEMO_PASSWORD){sessionStorage.setItem(SESSION_KEY,'1');pw.value='';$('#login-error').hidden=true;showApp();$('#main').focus();}
+    if(pw.value===DEMO_PASSWORD){sessionStorage.setItem(SESSION_KEY,'1');localStorage.setItem('mjc_edit_ok',String(Date.now()));pw.value='';$('#login-error').hidden=true;showApp();$('#main').focus();}
     else{$('#login-error').hidden=false;pw.setAttribute('aria-invalid','true');pw.select();}
   });
-  $('#logout').addEventListener('click',()=>{sessionStorage.removeItem(SESSION_KEY);closeDrawers();showLogin();});
+  $('#logout').addEventListener('click',()=>{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem('mjc_edit_ok');closeDrawers();showLogin();});
 
   /* ---------- Routing ---------- */
-  const VIEWS=['oversikt','forfragningar','projekt','installningar'];
-  const TITLES={oversikt:'Översikt',forfragningar:'Förfrågningar',projekt:'Projekt',installningar:'Inställningar'};
+  const VIEWS=['oversikt','forfragningar','projekt','redigera','installningar'];
+  const TITLES={oversikt:'Översikt',forfragningar:'Förfrågningar',projekt:'Projekt',redigera:'Redigera sidan',installningar:'Inställningar'};
   let current='oversikt';
   function route(){
     const v=location.hash.slice(1);
@@ -79,12 +79,35 @@
     const a=$('.nav__link[aria-current=page]');a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
   });
 
+  /* ---------- Redigera sidan ---------- */
+  const EDPAGES=[['index.html','Startsida'],['tjanster/index.html','Tjänster'],['tjanster/fog.html','Fog'],['tjanster/bygg.html','Bygg'],['tjanster/entreprenad.html','Entreprenad'],['projekt.html','Projekt'],['om-oss.html','Om oss'],['kontakt.html','Kontakt'],['integritet.html','Integritet']];
+  function renderEditor(){
+    const C=window.MJCContent;if(!C)return;const d=C.draft(),n=C.count(d),root=new URL(C.root,location.href);
+    $('#ed-pages').innerHTML=EDPAGES.map(([p,t])=>{const k=Object.keys((d.pages||{})[p]||{}).length;
+      return `<li><span>${t}${k?` <small>${k} ändring${k>1?'ar':''}</small>`:''}</span><a class="btn btn--ghost btn--sm" href="${new URL(p+'?edit=1',root).href}" target="_blank" rel="noopener">Redigera</a></li>`;}).join('');
+    $('#ed-status').textContent=n?`${n} ändring${n>1?'ar':''} väntar på att publiceras.`:'Inga opublicerade ändringar.';
+    const g=$('#ed-global');g.telefon.value=(d.global||{}).telefon||'';g.epost.value=(d.global||{}).epost||'';
+    const c=C.gh(),f=$('#ed-gh');f.repo.value=c.repo||'ElevateStudio018/MJC';f.branch.value=c.branch||'main';f.token.value=c.token||'';
+    $('#ed-gh-msg').textContent=c.token?'Token sparad i den här webbläsaren. Använd den inte på en delad dator.':'Ingen token sparad. Utan token kan du förhandsgranska ändringar här men inte publicera dem.';
+  }
+  if($('#ed-global')){
+    $('#ed-global').addEventListener('submit',e=>{e.preventDefault();const C=window.MJCContent,d=C.draft(),f=e.target;d.global=d.global||{};
+      ['telefon','epost'].forEach(k=>{const v=f[k].value.trim();if(v)d.global[k]=v;else delete d.global[k];});C.saveDraft(d);$('#ed-global-msg').hidden=false;renderEditor();});
+    $('#ed-gh').addEventListener('submit',e=>{e.preventDefault();const f=e.target;window.MJCContent.saveGh({repo:f.repo.value.trim(),branch:f.branch.value.trim()||'main',token:f.token.value.trim()});renderEditor();});
+    $('#ed-download').addEventListener('click',()=>window.MJCContent.download());
+    $('#ed-discard').addEventListener('click',()=>{if(confirm('Släng alla opublicerade ändringar?')){window.MJCContent.clearDraft();renderEditor();}});
+    $('#ed-publish').addEventListener('click',async e=>{const b=e.currentTarget,m=$('#ed-pubmsg');b.disabled=true;m.hidden=false;m.textContent='Publicerar…';
+      try{await window.MJCContent.publish();m.textContent='Publicerat. Ändringarna syns på sidan inom ett par minuter.';}catch(err){m.textContent=err.message;}
+      b.disabled=false;renderEditor();});
+  }
+
   function renderAll(){
     renderNavBadge();
     if(current==='oversikt')renderOverview();
     if(current==='forfragningar')renderLeads();
     if(current==='projekt')renderProjects();
     if(current==='installningar')renderSettings();
+    if(current==='redigera')renderEditor();
   }
   function renderNavBadge(){
     const n=Leads.all().filter(l=>statusKey(l.status)==='ny').length;

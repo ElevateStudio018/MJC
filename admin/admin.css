@@ -249,3 +249,13 @@ table.leads{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
   .drawer__body{padding:var(--s-4)}
   .login__box{padding:var(--s-5)}
 }
+
+/* Redigera sidan */
+.edpages{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.edpages li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border:1px solid rgba(24,58,46,.14);border-radius:12px}
+.edpages small{display:block;color:var(--c-green,#1E7A52);font-weight:600}
+.edform{display:grid;gap:12px;margin-top:12px}
+.edform label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.edform input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid rgba(24,58,46,.25);border-radius:10px;min-height:44px;width:100%;box-sizing:border-box}
+.edform .btn{justify-self:start}
+@media (min-width:900px){.edform--row{grid-template-columns:1.2fr .6fr 1.4fr auto;align-items:end}}

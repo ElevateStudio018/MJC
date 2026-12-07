@@ -487,3 +487,27 @@ body:has(.quote-band) .site-footer__top{display:grid;grid-template-columns:1fr;g
 .qsteps li.is-cur,.qsteps li.is-done{opacity:1}
 .qsteps li span{display:none}
 .qsteps__label{margin:-4px 0 0;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+
+/* ---------- Redigeringsläge ---------- */
+.edbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px 12px 20px;background:var(--c-forest);color:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(16,40,31,.35);font-size:.95rem}
+.edbar strong{color:var(--c-mint)}
+.edbar [data-n]{opacity:.8}
+.edbar__sp{flex:1}
+.edbtn{font:inherit;font-weight:600;font-size:.85rem;min-height:42px;padding:0 16px;border-radius:99px;border:0;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.edbtn:hover{background:rgba(255,255,255,.1)}
+.edbtn--mint{background:var(--c-mint);color:var(--c-forest);box-shadow:none}
+.edbtn--mint:hover{background:#fff}
+.edbtn:disabled{opacity:.7}
+.is-editing{padding-bottom:90px}
+.is-editing .ed-t{outline:1.5px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text;transition:outline-color .15s}
+.is-editing .ed-t:hover{outline-color:rgba(30,122,82,.55)}
+.is-editing .ed-t:focus{outline:2px solid var(--c-green);background:rgba(195,240,200,.25)}
+.is-editing .on-dark .ed-t:hover,.is-editing .on-green .ed-t:hover,.is-editing .hero1 .ed-t:hover{outline-color:rgba(195,240,200,.7)}
+.is-editing .ed-i{cursor:pointer}
+.is-editing .ed-i:hover{outline:3px solid var(--c-mint);outline-offset:-3px}
+.is-editing a:hover .ed-i,.is-editing .ph:hover .ed-i{outline:3px solid var(--c-mint);outline-offset:-3px}
+.is-editing .reviews__track{animation:none!important}
+.is-editing .reviews__marquee{overflow-x:auto}
+.is-editing .intro2__text .w{color:var(--c-forest)!important}
+.is-editing .cstep__bubble{opacity:1!important;transform:none!important}
+.is-editing .scard__text{opacity:1!important;transform:none!important;max-height:none!important}
