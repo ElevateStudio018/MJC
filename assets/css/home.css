@@ -495,7 +495,7 @@
 .duo__link svg{width:16px;height:16px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .duo__link:hover svg{transform:translate(3px,-3px) rotate(-45deg)}
 @media (min-width:640px){.duo__list{grid-template-columns:1fr 1fr;column-gap:var(--s-5)}}
-@media (min-width:1024px){.duo__grid{grid-template-columns:1fr 1fr}.duo__card--entreprenad{margin-top:var(--s-9)}}
+@media (min-width:1024px){.duo__grid{grid-template-columns:1fr 1fr}}
 
 /* ---------- Offert: mix av gamla gröna och nya ---------- */
 .qmix{padding-block:var(--s-9);background:var(--c-green)}
@@ -516,3 +516,5 @@
 @media (min-width:1024px){.qmix{padding-block:var(--s-10)}.qmix__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-9);align-items:center}}
 .qmix__grid > *{min-width:0}
 .duo__grid{align-items:start}.duo__link{margin-top:var(--s-2)}
+@media (min-width:1024px){.duo__card--entreprenad{transform:translateY(var(--dy,0px));will-change:transform}}
+@media (min-width:1024px){.duo{padding-bottom:calc(var(--s-9) + 110px)}}

@@ -182,3 +182,11 @@ document.querySelectorAll('.rv2').forEach(sec=>{const who=[...sec.querySelectorA
   if(!RM)who.forEach(w=>w.querySelector('.rv2__bar').addEventListener('animationend',()=>go(i+1)));
   else sec.querySelectorAll('.rv2__bar').forEach(b=>b.style.display='none');
   sec.addEventListener('focusin',()=>sec.classList.add('is-paused'));sec.addEventListener('focusout',()=>sec.classList.remove('is-paused'));});
+/* Två saker: högra kortet glider ner lite när man scrollar */
+(()=>{const g=document.querySelector('.duo__grid'),c=document.querySelector('.duo__card--entreprenad');
+  if(!g||!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const mq=matchMedia('(min-width:1024px)');let tk=false;
+  const upd=()=>{tk=false;if(!mq.matches){c.style.removeProperty('--dy');return;}
+    const r=g.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.5)));
+    c.style.setProperty('--dy',(p*110).toFixed(1)+'px');};
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
