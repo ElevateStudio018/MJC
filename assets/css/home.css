@@ -671,23 +671,3 @@
 .rb .card{box-shadow:0 1px 2px rgba(16,40,31,.05),0 4px 10px -4px rgba(16,40,31,.08),0 18px 36px -18px rgba(16,40,31,.22)}
 .rb .card:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(16,40,31,.05),0 10px 20px -8px rgba(16,40,31,.12),0 30px 50px -22px rgba(16,40,31,.32)}
 
-/* ===== Hero: växlande ord och bilder ===== */
-.hero1__media img{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 7s linear}
-.hero1__media img.is-on{opacity:1;transform:scale(1)}
-.hero1__title > span[aria-hidden]{display:block}
-.hero1__rot{position:relative;display:inline-block;vertical-align:bottom;height:1.08em;overflow:hidden;color:var(--c-mint);transition:width .6s var(--ease-out)}
-.hero1__rot span{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(105%);opacity:0;transition:transform .7s var(--ease-out),opacity .5s}
-.hero1__rot span.is-on{position:relative;transform:none;opacity:1}
-.hero1__rot span.is-out{transform:translateY(-105%);opacity:0}
-.hero1__rot::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;background:var(--c-mint);opacity:.5}
-.hero1__dots{display:flex;gap:8px;margin-bottom:var(--s-5)}
-.hero1__dots button{border:0;background:none;padding:10px 0;cursor:pointer}
-.hero1__dots i{display:block;width:clamp(36px,4vw,56px);height:3px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
-.hero1__dots i::after{content:"";position:absolute;inset:0;background:var(--c-mint);transform:scaleX(0);transform-origin:0 50%}
-.hero1__dots .is-on i::after{animation:heroBar var(--hero-t,3.6s) linear forwards}
-.hero1.is-paused .hero1__dots .is-on i::after{animation-play-state:paused}
-@keyframes heroBar{to{transform:scaleX(1)}}
-.hero1__dots button:focus-visible{outline:2px solid var(--c-mint);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.hero1__media img,.hero1__rot span,.hero1__rot{transition:none}.hero1__dots .is-on i::after{animation:none;transform:none}}
-.fx-hero1 .hero1__media img.is-on{transform:scale(1.08)}.fx-hero1.is-in .hero1__media img.is-on{transform:scale(1)}
-.hero1::after{background:linear-gradient(180deg,rgba(16,40,31,.3) 0,rgba(16,40,31,.05) 22%,rgba(16,40,31,.4) 52%,rgba(16,40,31,.9) 100%)}
