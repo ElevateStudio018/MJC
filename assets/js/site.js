@@ -188,5 +188,5 @@ document.querySelectorAll('.rv2').forEach(sec=>{const who=[...sec.querySelectorA
   const mq=matchMedia('(min-width:1024px)');let tk=false;
   const upd=()=>{tk=false;if(!mq.matches){c.style.removeProperty('--dy');return;}
     const r=g.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.5)));
-    c.style.setProperty('--dy',(p*110).toFixed(1)+'px');};
+    c.style.setProperty('--dy',(p*40).toFixed(1)+'px');};
   addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();

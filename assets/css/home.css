@@ -517,4 +517,4 @@
 .qmix__grid > *{min-width:0}
 .duo__grid{align-items:start}.duo__link{margin-top:var(--s-2)}
 @media (min-width:1024px){.duo__card--entreprenad{transform:translateY(var(--dy,0px));will-change:transform}}
-@media (min-width:1024px){.duo{padding-bottom:calc(var(--s-9) + 110px)}}
+@media (min-width:1024px){.duo{padding-bottom:calc(var(--s-9) + 40px)}}
