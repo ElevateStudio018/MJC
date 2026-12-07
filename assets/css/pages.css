@@ -129,3 +129,4 @@
 .ov-tag{display:inline-block;margin-top:18px;font-size:var(--fs-xs);font-weight:600;padding:5px 12px;border-radius:var(--r-pill);background:var(--c-mint-soft);color:var(--c-green)}
 .ov-demo{margin:var(--s-5) 0 0;font-size:var(--fs-xs);color:var(--c-muted)}
 .ov-g-link{margin:var(--s-4) 0 0}
+.ov-card figure{box-shadow:0 1px 2px rgba(16,40,31,.05),0 4px 10px -4px rgba(16,40,31,.08),0 18px 36px -18px rgba(16,40,31,.22);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.ov-card figure:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(16,40,31,.05),0 10px 20px -8px rgba(16,40,31,.12),0 30px 50px -22px rgba(16,40,31,.32)}
