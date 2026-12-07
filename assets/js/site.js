@@ -80,19 +80,19 @@ window.MJC_ROOT=window.MJC_ROOT||(document.currentScript?new URL('../../',docume
 
   /* 3. Automatiska reveals på rubriker, steg och kort */
   if(!RM){
-    const sel='main h2:not(.tprocess h2), .step, .steps > li, .svc-list li, .split__media, .faq__row, .proj-card, .card';
+    const sel='main h2, .step, .steps > li, .svc-list li, .split__media, .faq__row, .proj-card, .card';
     const els=[...document.querySelectorAll(sel)].filter(el=>!el.closest('.hero,.reveal,dialog')&&el.getBoundingClientRect().top>innerHeight*.9);
     els.forEach(el=>{el.classList.add('fx-up');const p=el.parentElement;const i=[...p.children].filter(c=>c.classList.contains('fx-up')).indexOf(el);el.style.setProperty('--d',Math.min(i,5)*80+'ms');});
     io(els,el=>el.classList.add('is-in'),{rootMargin:'0px 0px -10% 0px'});
   }
 
   /* 4. "Så går det till": termometern fylls med scroll, symboler poppar upp */
-  document.querySelectorAll('.tprocess').forEach(sec=>{
-    const stage=sec.querySelector('.tprocess__stage'), ticks=[...sec.querySelectorAll('.thermo__tube i')], steps=[...sec.querySelectorAll('.tstep')];
-    const hs=steps.map(s=>parseFloat(s.style.getPropertyValue('--h')));
-    const set=p=>{sec.style.setProperty('--p',p.toFixed(4));hs.forEach((h,i)=>{const on=p>=h-.015;steps[i].classList.toggle('is-on',on);ticks[i]&&ticks[i].classList.toggle('is-on',on);});};
-    if(RM){set(1);return;}
-    const upd=()=>{const r=sec.getBoundingClientRect(), span=r.height-stage.offsetHeight;const p=Math.min(1,Math.max(0,(-r.top+stage.offsetHeight*.15)/(span*.92)));set(.03+p*.97);};
+  document.querySelectorAll('.chat').forEach(ch=>{
+    const steps=[...ch.querySelectorAll('.cstep')];
+    if(RM){ch.style.setProperty('--p',1);steps.forEach(s=>s.classList.add('is-on'));return;}
+    const upd=()=>{const r=ch.getBoundingClientRect(), line=innerHeight*.62;
+      const p=Math.min(1,Math.max(0,(line-r.top)/r.height));ch.style.setProperty('--p',p.toFixed(4));
+      steps.forEach(s=>{const d=s.querySelector('.cstep__dot').getBoundingClientRect();if(d.top<line)s.classList.add('is-on');});};
     addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   });
   document.querySelectorAll('.steps').forEach(s=>{s.classList.add('fx-line');if(RM){s.style.setProperty('--p',1);return;}
